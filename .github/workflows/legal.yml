@@ -20,5 +20,7 @@ jobs:
           node-version: "22"
       - name: The privacy pages are rendered from legal/ and every footer links to them
         run: node scripts/gen-legal.mjs --check
+      - name: The terms page is what legal/terms.md renders (legal.333.eco's generator)
+        run: node scripts/legal-pages.mjs --host missaquarius.org --pages . --docs terms --check
       - name: The check sees each break (controls)
         run: node scripts/test-legal.mjs

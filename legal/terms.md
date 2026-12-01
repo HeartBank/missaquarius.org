@@ -1,8 +1,8 @@
 # Terms of use
 
-Draft of 28 November 2026.
+Draft of 30 November 2026.
 
-These terms are between you and the organization that operates missaquarius.org, which will be named in the final version. They cover this site and every page on it, the Letters included; the privacy policy is published beside them at legal.333.eco.
+These terms are between you and Thon Ly, personally, who runs missaquarius.org. They cover this site and every page on it, the Letters included; the privacy policy is published beside them at legal.333.eco.
 
 ## What this site is
 

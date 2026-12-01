@@ -81,10 +81,10 @@ ok("the committed tree passes", real.length === 0, real.join("\n     "));
 }
 // 6. The words a legal text here never uses, and the shape legal.333.eco requires.
 for (const [name, from, to, re] of [
-    ["Miss Aquarius as a party", "It is run by the organization that will be named in the final version.", "It is run by Miss Aquarius.", /names Miss Aquarius/],
+    ["Miss Aquarius as a party", "It is run by Thon Ly, personally.", "It is run by Miss Aquarius.", /names Miss Aquarius/],
     ['"the estate"', "This policy covers", "This policy for the estate covers", /says "the estate"/],
     ['"sign in"', "no log-in", "no sign-in", /says "sign in"/],
-    ["the date line", "Draft of 26 November 2026.", "Drafted 26 November 2026.", /line 3 must read/],
+    ["the date line", "Draft of 30 November 2026.", "Drafted 30 November 2026.", /line 3 must read/],
     ["an old Changes sentence", RULED.changes, "A change to this policy is a new version with its own date line.", /must open with the ruled promise/],
     ["the withdrawn Changes sentence", RULED.changes, "A change is a new version with its own date, published at legal.333.eco, where every version stays.", /must open with the ruled promise/],
 ]) {

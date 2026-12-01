@@ -1,10 +1,10 @@
-<!-- Khmer: OUR DRAFT of legal/privacy.md sha256 0f3b01bcc34c3b86cb1d9ac30a69eb8eaefb4b1bc38f0aeeb6893fca8c350e3f, awaiting a native reader (/khmer-review). -->
+<!-- Khmer: OUR DRAFT of legal/privacy.md sha256 e4d931fda58e3936d390118110d3924076225083c61ed0319b72eee92df1f4a6, awaiting a native reader (/khmer-review). -->
 
 # គោលការណ៍ឯកជនភាព
 
-សេចក្តីព្រាងថ្ងៃទី ២៦ ខែវិច្ឆិកា ឆ្នាំ ២០២៦។
+សេចក្តីព្រាងថ្ងៃទី ៣០ ខែវិច្ឆិកា ឆ្នាំ ២០២៦។
 
-គោលការណ៍នេះគ្របដណ្តប់លើ missaquarius.org និងគ្រប់ទំព័ររបស់វា រួមទាំងសំបុត្រផងដែរ។ គេហទំព័រនេះដំណើរការដោយអង្គភាពដែលនឹងត្រូវបានបញ្ជាក់ឈ្មោះនៅក្នុងកំណែចុងក្រោយ។ **ទំនាក់ទំនង៖** miss.aquarius@heartbank.ceo
+គោលការណ៍នេះគ្របដណ្តប់លើ missaquarius.org និងគ្រប់ទំព័ររបស់វា រួមទាំងសំបុត្រផងដែរ។ គេហទំព័រនេះដំណើរការដោយ Thon Ly ផ្ទាល់ខ្លួន។ **ទំនាក់ទំនង៖** miss.aquarius@heartbank.ceo
 
 ## អ្វីដែលគេហទំព័រនេះរក្សាទុកអំពីអ្នក
 

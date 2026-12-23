@@ -1,0 +1,14 @@
+{
+    "id": "missaquarius-voice-1",
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "LTJinQVnuvjLmDjDEsaOxr41RvvBVEBMsWEamNdgfTg",
+    "y": "kr-gHDxgXvxsZuP93FhqUAlc-D9qor9KN6Tu5DL3Pls",
+    "use": "sig",
+    "alg": "ES256",
+    "status": "in use",
+    "since": "2026-12-22",
+    "signs": "Recordings of Miss Aquarius's voice",
+    "keptBy": "HeartBank",
+    "page": "https://missaquarius.org/key/"
+}

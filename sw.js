@@ -2,7 +2,7 @@
 // Caches the two pages and the icon/manifest at install time; serves from
 // cache when available, falls back to network. Bump CACHE on content changes.
 
-const CACHE = "missaquarius-org-v9";
+const CACHE = "missaquarius-org-v10";
 const ASSETS = [
     "/",
     "/bodhisattva.html",
@@ -48,6 +48,8 @@ self.addEventListener("fetch", (event) => {
     // Cache-first for same-origin GETs; network fallback otherwise.
     const url = new URL(event.request.url);
     if (url.origin !== self.location.origin) return;
+    // Her public key is always read from the network: a kept copy could show a key that was since replaced.
+    if (/^\/(km\/)?key\//.test(url.pathname)) return;
     event.respondWith(
         caches.match(event.request).then((cached) => {
             if (cached) return cached;

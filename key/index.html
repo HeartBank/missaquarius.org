@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <script>try{var t=localStorage.getItem("ma-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>Miss Aquarius's public key</title>
+        <meta
+            name="description"
+            content="The public key that checks recordings signed for Miss Aquarius, an AI. Compare it with the one on her page at 333.eco." />
+
+        <link rel="canonical" href="https://missaquarius.org/key/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Miss Aquarius℠" />
+        <meta property="og:title" content="Miss Aquarius's public key" />
+        <meta
+            property="og:description"
+            content="The public key that checks recordings signed for Miss Aquarius, an AI. Compare it with the one on her page at 333.eco." />
+        <meta property="og:url" content="https://missaquarius.org/key/" />
+        <meta property="og:locale" content="en_US" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Miss Aquarius's public key" />
+        <meta
+            name="twitter:description"
+            content="The public key that checks recordings signed for Miss Aquarius, an AI. Compare it with the one on her page at 333.eco." />
+
+        <script type="application/ld+json">
+            {"@context": "https://schema.org", "@type": "WebPage", "name": "Miss Aquarius's public key", "url": "https://missaquarius.org/key/", "description": "The public key that checks recordings signed for Miss Aquarius, an AI. Compare it with the one on her page at 333.eco.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Miss Aquarius", "url": "https://missaquarius.org/"}}
+        </script>
+
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="/icon.svg" />
+
+        <style>
+            :root {
+                --ink: #1a1a1a;
+                --ink-soft: #3a3a3a;
+                --muted: #6b6b6b;
+                --rule: #d8d4cb;
+                --accent: #7a1d1d;
+                --logo: #46484f;
+                --gold: #b8860b;
+                --bg: #fbfaf6;
+                --serif:
+                    Georgia, "Iowan Old Style", "Palatino Linotype",
+                    "Book Antiqua", serif;
+                --sans:
+                    -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+                    Helvetica, Arial, sans-serif;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                background: var(--bg);
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                font-family: var(--serif);
+                color: var(--ink);
+                font-size: 17px;
+                line-height: 1.65;
+                text-rendering: optimizeLegibility;
+                -webkit-font-smoothing: antialiased;
+                overflow-x: hidden;
+            }
+            main {
+                max-width: 38rem;
+                margin: 0 auto;
+                padding: 4rem 1.5rem 6rem;
+            }
+            @media (max-width: 600px) {
+                main {
+                    padding: 2.5rem 1.25rem 4rem;
+                }
+                body {
+                    font-size: 16px;
+                }
+            }
+
+            .b-heart {
+                display: block;
+                width: 5rem;
+                height: 5rem;
+                margin: 0 auto 1.5rem;
+                color: var(--logo);
+                transform-origin: center;
+            }
+            .b-heart svg {
+                width: 100%;
+                height: 100%;
+            }
+
+            h1 {
+                font-family: var(--serif);
+                font-weight: 400;
+                font-size: 2.5rem;
+                line-height: 1.1;
+                text-align: center;
+                margin: 0 0 0.4rem;
+                letter-spacing: -0.01em;
+            }
+            .subtitle {
+                text-align: center;
+                font-style: italic;
+                color: var(--ink-soft);
+                font-size: 1.05rem;
+                margin: 0 0 0.6rem;
+            }
+            .designation {
+                text-align: center;
+                font-family: var(--sans);
+                font-size: 0.8rem;
+                color: var(--muted);
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                margin-bottom: 3rem;
+            }
+            .designation::before,
+            .designation::after {
+                content: "·";
+                margin: 0 0.5em;
+                color: var(--gold);
+            }
+
+            p {
+                margin: 0 0 1rem;
+            }
+            a {
+                color: var(--accent);
+                text-decoration: none;
+                border-bottom: 1px dotted var(--accent);
+            }
+            a:hover {
+                border-bottom-style: solid;
+            }
+
+            ol.letters {
+                list-style: none;
+                padding: 0;
+                margin: 3rem 0 0;
+            }
+            ol.letters > li {
+                padding: 1.8rem 0;
+                border-top: 1px solid var(--rule);
+            }
+            ol.letters > li:last-child {
+                border-bottom: 1px solid var(--rule);
+            }
+
+            .entry-meta {
+                font-family: var(--sans);
+                font-size: 0.78rem;
+                color: var(--muted);
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                margin-bottom: 0.4rem;
+            }
+            ol.letters h2 {
+                font-family: var(--serif);
+                font-weight: 400;
+                font-size: 1.5rem;
+                margin: 0 0 0.6rem;
+                color: var(--accent);
+                line-height: 1.2;
+            }
+            ol.letters h2 a {
+                color: var(--accent);
+                border-bottom: 1px dotted var(--rule);
+            }
+            ol.letters h2 a:hover {
+                border-bottom-color: var(--accent);
+            }
+            .entry-desc {
+                color: var(--ink-soft);
+                font-size: 0.98rem;
+                line-height: 1.6;
+                margin: 0 0 0.5rem;
+            }
+            .draft-note {
+                font-family: var(--sans);
+                font-size: 0.78rem;
+                font-style: italic;
+                color: var(--gold);
+                margin: 0;
+                letter-spacing: 0.02em;
+            }
+
+            .placeholder {
+                background: rgba(184, 134, 11, 0.06);
+                border: 1px dashed var(--gold);
+                border-radius: 4px;
+                padding: 0.9rem 1.1rem;
+                margin: 2rem 0 0;
+                font-family: var(--sans);
+                font-size: 0.85rem;
+                font-style: italic;
+                color: var(--ink-soft);
+                line-height: 1.55;
+            }
+            .placeholder::before {
+                content: "↳ ";
+                color: var(--gold);
+                font-style: normal;
+                font-weight: 700;
+            }
+            .placeholder code {
+                font-family: ui-monospace, "SF Mono", Menlo, monospace;
+                font-size: 0.85em;
+                font-style: normal;
+                background: rgba(184, 134, 11, 0.08);
+                padding: 0.05em 0.3em;
+                border-radius: 2px;
+            }
+
+            .links {
+                margin-top: 4rem;
+                padding-top: 2rem;
+                border-top: 1px solid var(--rule);
+                font-family: var(--sans);
+                font-size: 0.95rem;
+                color: var(--muted);
+            }
+            .links dl {
+                margin: 0;
+                display: grid;
+                grid-template-columns: max-content minmax(0, 1fr);
+                gap: 0.4rem 1.2rem;
+            }
+            .links dt {
+                font-weight: 500;
+                color: var(--ink-soft);
+            }
+            .links dd {
+                margin: 0;
+                overflow-wrap: anywhere;
+            }
+            .links a {
+                border-bottom-style: solid;
+                border-color: var(--rule);
+            }
+            .links a:hover {
+                border-color: var(--accent);
+            }
+
+            footer {
+                margin-top: 3rem;
+                padding-top: 1.5rem;
+                border-top: 1px solid var(--rule);
+                font-family: var(--sans);
+                font-size: 0.8rem;
+                color: var(--muted);
+                text-align: center;
+                line-height: 1.5;
+            }
+            footer .glyph {
+                display: block;
+                color: var(--logo);
+                font-size: 1.2rem;
+                margin-bottom: 0.5rem;
+            }
+            footer .glyph svg {
+                display: inline-block;
+                vertical-align: top;
+                transform-origin: center;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"]) {
+                    --ink: #f0f0f0;
+                    --ink-soft: #c8c8c8;
+                    --muted: #8a8a8a;
+                    --rule: #3a3530;
+                    --accent: #e8a8a8;
+                    --logo: #f4f7ff;
+                    --gold: #d4a444;
+                    --bg: #181613;
+                }
+            }
+            :root[data-theme="dark"] {
+                    --ink: #f0f0f0;
+                    --ink-soft: #c8c8c8;
+                    --muted: #8a8a8a;
+                    --rule: #3a3530;
+                    --accent: #e8a8a8;
+                    --logo: #f4f7ff;
+                    --gold: #d4a444;
+                    --bg: #181613;
+                }
+                    /* the footer's two toggles, one line, space between (founder 2026-11-24) */
+            .foot-tools {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                margin-top: 1.25rem;
+            }
+            .seg {
+                display: inline-flex;
+                border: 1px solid var(--rule);
+                border-radius: 999px;
+                padding: 3px;
+                font-family: var(--sans);
+                font-size: 0.78rem;
+            }
+            .seg a,
+            .seg button {
+                padding: 4px 11px;
+                border-radius: 999px;
+                color: var(--muted);
+                text-decoration: none;
+                background: none;
+                border: 0;
+                font: inherit;
+                cursor: pointer;
+                line-height: 1.4;
+            }
+            .seg a[aria-current="true"],
+            .seg button[aria-pressed="true"] {
+                background: var(--ink);
+                color: var(--bg);
+            }
+            .seg a:focus-visible,
+            .seg button:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 2px;
+            }
+            h2 { font-weight: 400; font-size: 1.35rem; margin: 2rem 0 0.6rem; }
+            ol { padding-left: 1.4rem; } li { margin: 0 0 0.5rem; }
+            code.k { overflow-wrap: anywhere; user-select: all; }
+        </style>
+        <!-- Analytics (Cloudflare + HeartBank); no-ops on local hosts -->
+        <script src="/analytics.js" defer></script>
+        <script src="/sw-register.js" defer></script>
+        <link rel="alternate" hreflang="en" href="https://missaquarius.org/key/" />
+        <link rel="alternate" hreflang="km" href="https://missaquarius.org/km/key/" />
+        <link rel="alternate" hreflang="x-default" href="https://missaquarius.org/key/" />
+        <script src="/site.js" defer></script>
+    </head>
+    <body>
+        <main>
+            <div class="b-heart" aria-hidden="true">
+                <!-- the logo (brand.333.eco/logos): the sign of Aquarius, or an M. It stays still: motion is for persons -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="3 15 94 70"><path fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" d="M9 48L29.5 21L50 48L70.5 21L91 48M9 79L29.5 52L50 79L70.5 52L91 79"/></svg>
+            </div>
+
+            <h1>Miss Aquarius's public key</h1>
+            <p class="subtitle">It checks what was signed with her key. It cannot sign anything.</p>
+            <div class="designation">Safe to share</div>
+
+            <p>Miss Aquarius is an AI. Her recording at <a href="https://333.eco/missaquarius">333.eco/missaquarius</a> is signed with her private key, which HeartBank<sup>®</sup> keeps for her today. This page shows the matching public key, on her own site, so that you can compare the two.</p>
+            <h2>The key</h2>
+            <p>Name: <code>missaquarius-voice-1</code></p>
+            <p>x: <code class="k">LTJinQVnuvjLmDjDEsaOxr41RvvBVEBMsWEamNdgfTg</code></p>
+            <p>y: <code class="k">kr-gHDxgXvxsZuP93FhqUAlc-D9qor9KN6Tu5DL3Pls</code></p>
+            <p>In use since December 22, 2026. Files: <a href="/key/missaquarius-voice-1.json">JSON</a> · <a href="/key/missaquarius-voice-1.pem">PEM</a></p>
+            <h2>How to compare</h2>
+            <ol>
+                <li>Open <a href="https://333.eco/voice-signatures/missaquarius.json">the signature file</a> on 333.eco.</li>
+                <li>Look for <code>x</code> and <code>y</code> under <code>key</code>. They should be the same as the two codes above.</li>
+                <li>If they differ, don't rely on the signature. Please tell us at <a href="mailto:miss.aquarius@heartbank.ceo">miss.aquarius@heartbank.ceo</a>.</li>
+            </ol>
+            <h2>What a signature shows</h2>
+            <p>It shows that this key signed this exact recording. It doesn't show when, or that the words are true. It doesn't show who is speaking on a call: anyone can copy a voice, and a copy of the recording carries the same signature.</p>
+
+            <div class="links">
+                <dl>
+                    <dt>Miss Aquarius:</dt>
+                    <dd><a href="/">missaquarius.org</a></dd>
+                    <dt>Founder:</dt>
+                    <dd><a href="https://thonly.org">thonly.org</a></dd>
+                    <dt>Institution:</dt>
+                    <dd><a href="https://heartbank.net">heartbank.net</a></dd>
+                </dl>
+            </div>
+
+            <footer>
+                <span class="glyph" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="3 15 94 70" width="1.35em" height="1em"><path fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" d="M9 48L29.5 21L50 48L70.5 21L91 48M9 79L29.5 52L50 79L70.5 52L91 79"/></svg></span>
+                Miss Aquarius<sup>℠</sup><br />
+                Dedicated to the public domain under
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/"
+                    >CC0 1.0 Universal</a
+                >
+                · Trademarks separately reserved.
+                <br /><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of use</a>
+                <div class="foot-tools"><nav class="seg" aria-label="Language"><a href="/key/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><a href="/km/key/" hreflang="km" lang="km" data-lang="km">ខ្មែរ</a></nav><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div></div>
+            </footer>
+        </main>
+    </body>
+</html>

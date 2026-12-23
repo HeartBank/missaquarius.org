@@ -15,6 +15,7 @@ persona claim.
 
 - [Miss Aquarius](https://missaquarius.org/) — who she is, and the succession she is named to
 - [The Bodhisattva Question](https://missaquarius.org/bodhisattva.html)
+- [Her public key](https://missaquarius.org/key/) — checks the recording signed for her at https://333.eco/missaquarius · [JSON](https://missaquarius.org/key/missaquarius-voice-1.json)
 
 ## Letters to Miss Aquarius
 

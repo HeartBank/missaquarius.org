@@ -13,3 +13,5 @@ https://missaquarius.org/km/bodhisattva.html
 https://missaquarius.org/km/letters/
 https://missaquarius.org/privacy/
 https://missaquarius.org/km/privacy/
+https://missaquarius.org/key/
+https://missaquarius.org/km/key/

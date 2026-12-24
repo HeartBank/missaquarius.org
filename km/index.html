@@ -72,6 +72,9 @@
             href="/icon.svg" />
 
         <style>
+            /* An iPhone's own font draws Khmer with no bold, so a semibold label came out thin (2026-12-23). This names the Khmer face
+               the text below already uses, for Khmer letters only; nothing is downloaded. No Chrome check can see it. */
+            @font-face { font-family: "Khmer Label"; src: local("Khmer Sangam MN"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC; }
             :root {
                 --ink: #1a1a1a;
                 --ink-soft: #3a3a3a;
@@ -85,7 +88,7 @@
                     Georgia, "Iowan Old Style", "Palatino Linotype",
                     "Book Antiqua", serif;
                 --sans:
-                    -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+                    "Khmer Label", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
                     Helvetica, Arial, sans-serif;
             }
             * {
@@ -233,7 +236,7 @@
                 gap: 0.4rem 1.2rem;
             }
             .links dt {
-                font-weight: 500;
+                font-weight: 600;
                 color: var(--ink-soft);
             }
             .links dd {
@@ -359,7 +362,7 @@
             .links,
             footer,
             .seg {
-                font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, "Noto Sans Khmer", "Khmer Sangam MN", "Khmer OS Siemreap", sans-serif;
+                font-family: "Khmer Label", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, "Noto Sans Khmer", "Khmer Sangam MN", "Khmer OS Siemreap", sans-serif;
             }
             .designation {
                 letter-spacing: normal;

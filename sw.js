@@ -2,11 +2,12 @@
 // Caches the two pages and the icon/manifest at install time; serves from
 // cache when available, falls back to network. Bump CACHE on content changes.
 
-const CACHE = "missaquarius-org-v11";
+const CACHE = "missaquarius-org-v12";
 const ASSETS = [
     "/",
     "/bodhisattva.html",
     "/site.js",
+    "/her-voice.js",
     "/km/",
     "/km/bodhisattva.html",
     "/sw-register.js",
@@ -48,6 +49,8 @@ self.addEventListener("fetch", (event) => {
     // Cache-first for same-origin GETs; network fallback otherwise.
     const url = new URL(event.request.url);
     if (url.origin !== self.location.origin) return;
+    // Her recording goes straight to the network: Safari asks for sound in pieces, which a cache cannot answer.
+    if (url.pathname.endsWith(".m4a")) return;
     // Her public key is always read from the network: a kept copy could show a key that was since replaced.
     if (/^\/(km\/)?key\//.test(url.pathname)) return;
     event.respondWith(

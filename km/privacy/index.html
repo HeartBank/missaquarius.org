@@ -85,6 +85,41 @@
                 width: 100%;
                 height: 100%;
             }
+            button.b-heart {
+                appearance: none;
+                border: 0;
+                padding: 0;
+                margin-bottom: 0.4rem;
+                background: none;
+                border-radius: 50%;
+                cursor: pointer;
+            }
+            button.b-heart:disabled {
+                cursor: default;
+            }
+            button.b-heart:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 0.6rem;
+            }
+            /* the tallest wave rises above the logo's own box */
+            .b-heart svg {
+                overflow: visible;
+            }
+            .hear-line {
+                text-align: center;
+                font-size: 0.95rem;
+                line-height: 1.7;
+                min-height: 1.7em;
+                text-wrap: balance;
+                margin: 0 0 1.5rem;
+                color: var(--ink-soft);
+            }
+            /* with no script the logo is only a logo, and nothing says otherwise */
+            @media (scripting: none) {
+                .hear-line {
+                    display: none;
+                }
+            }
 
             h1 {
                 font-family: var(--serif);

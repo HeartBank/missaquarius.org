@@ -2,13 +2,14 @@
 // Caches the two pages and the icon/manifest at install time; serves from
 // cache when available, falls back to network. Bump CACHE on content changes.
 
-const CACHE = "missaquarius-org-v15";
+const CACHE = "missaquarius-org-v16";
 const ASSETS = [
     "/",
     "/bodhisattva.html",
     "/site.js",
     "/scene.js?v=1",
-    "/look.css?v=3",
+    "/reading.css",
+    "/look.css?v=4",
     "/fonts/newsreader-latin-600-normal.woff2",
     "/her-voice.js?v=2",
     "/km/",
@@ -22,7 +23,8 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
     event.waitUntil(
-        caches.open(CACHE).then((cache) => cache.addAll(ASSETS))
+        // "reload": past the browser's own ten-minute copy, so a file whose name never changes (reading.css) is taken fresh
+        caches.open(CACHE).then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" }))))
     );
     // No skipWaiting() here: a new worker stays in "waiting" so sw-register.js
     // can prompt the user to refresh, then activates on SKIP_WAITING.

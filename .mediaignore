@@ -4,3 +4,5 @@
 icon.svg
 icon2.svg
 icon-maskable.svg
+# Drawings written by art/pavilion.py: source as SVG markup, made in code, not a rendered picture.
+art/*.svg

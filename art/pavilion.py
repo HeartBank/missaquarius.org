@@ -230,6 +230,69 @@ def keys():
     hook=L("M0 -22V-2C0 14 20 14 20 0",'#4b3a33',6)
     for x in (222,418): o+=g(x,100,g(6,-8,key)+hook+C(0,-24,6,'#4b3a33'))
     return pane(k,o+L("M266 206H374",'var(--draw)',3,**{'stroke-dasharray':'2 11'})+tuft(150,410)+tuft(500,416,.9))
+
+# ---- the pages made to be read (reading.css): pictures as files, one for day and one for night, so a letter's own file never changes
+def strip(b,k='s',W=1200,H=420): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice">{defs(k)}{b}</svg>'
+def table(k='s'):
+    "the edge of the pavilion: the field behind, two posts, a long low table"
+    o=R(0,0,1200,420,f'url(#sky{k})')+stars(1200,20,170,9)+field(1200,420,300)+palm(130,268,.8)+palm(336,264,.5)+palm(1086,266,.9)
+    o+=''.join(P(f"M{x} 0H{x+44}L{x+150} 420H{x+86}Z",f'url(#sh{k})') for x in (180,340,500,660,820))
+    for x in (252,948): o+=R(x-15,0,30,420,W2)+R(x-15,0,11,420,W1)
+    return o+R(0,0,1200,20,W1)+R(0,14,1200,7,W3,opacity='.7')+R(0,340,1200,80,W1)+R(0,340,1200,6,'var(--lite)',opacity='.6')+L("M0 372H420M520 366H1200M80 398H700M800 394H1120",W2,2,opacity='.8')
+def rack(m):
+    "m letters standing in a small wooden holder: one more in each letter's picture"
+    o=shade(0,4,110,9); tone=('#f3ead8','#e4d3b4')
+    for i in range(m-1,-1,-1):
+        o+=g(-6+i*17,-20-i*9,R(-74,-104,148,100,tone[i%2],5)+R(-74,-104,148,100,'var(--shade)',5,opacity='.35' if i else '0')+L("M-72 -102L0 -44L72 -102",'#c5ae86',3)+(C(0,-42,11,'#a83c34')+C(-3,-45,3,'#d06a5c') if not i else ''),rot=-3+i*2)
+    return o+R(-92,-34,184,34,W2,5)+R(-92,-34,184,8,W1,4)
+def seedling(): return shade(0,3,54,8)+P("M-34 -56H34L26 0H-26Z",'#b9603c')+R(-40,-66,80,16,'#cf7650',4)+P("M-22 -56H-6L-8 0H-22Z",'#8f4529',opacity='.4')+L("M0 -66C-2 -92 4 -108 0 -130",'#4f8a4c',5)+P("M0 -124C-34 -128 -46 -152 -44 -166C-18 -166 -2 -150 0 -124Z",'#6bab5c')+P("M0 -112C26 -112 44 -130 46 -148C20 -150 4 -136 0 -112Z",'#83c06d')+L("M-34 -156C-22 -146 -10 -138 -2 -128M38 -140C26 -132 12 -124 4 -116",'#4f8a4c',2)
+def tea():
+    fl=''.join(g(0,0,P("M0 0C-9 -9 -8 -22 0 -26C8 -22 9 -9 0 0Z",'#fff6ea'),rot=a) for a in range(0,360,72))
+    return shade(6,3,96,9)+g(-34,0,cup(0,0,3.6))+R(-80,-88,92,9,'#e6eef2',4)+P("M-58 -88C-56 -100 -12 -100 -10 -88Z",'#cfdbe2')+R(34,-10,86,10,'#cfdbe2',5)+R(48,-4,58,5,'#a9b8c2',2)+g(76,-26,fl+C(0,0,6.5,'#f2b22c'),1.05)
+def balance():
+    pan=lambda x:L(f"M{x} -150L{x-32} -78M{x} -150L{x+32} -78",'#8d6a2c',2.4)+P(f"M{x-40} -80H{x+40}C{x+34} -56 {x-34} -56 {x-40} -80Z",'#e0a93a')+L(f"M{x-36} -77H{x+36}",'#f7d98a',3)
+    return shade(0,3,84,9)+R(-52,-14,104,14,W3,5)+R(-36,-24,72,12,W2,4)+R(-6,-170,12,150,'#e0a93a',4)+L("M-1 -166V-28",'#f7d98a',3)+pan(-84)+pan(84)+L("M-86 -150H86",'#e0a93a',9)+L("M-80 -152H80",'#f7d98a',2.4)+C(0,-150,11,'#c08a2e')+C(0,-178,9,'#e0a93a')
+def elephant():
+    w=lambda x:C(x,-15,17,W3)+C(x,-15,10,'#e0a93a')+C(x,-15,3.4,W3)
+    o=shade(0,3,104,9)+R(-86,-38,172,16,'#2f9aa0',6)+P("M-74 -36V-92C-74 -132 -36 -144 4 -138C16 -160 66 -162 74 -122C80 -96 76 -80 86 -66C90 -60 98 -62 100 -70L108 -66C106 -48 82 -44 72 -62C64 -76 62 -84 58 -92C48 -84 40 -80 34 -80V-36H8V-66H-34V-36Z",'#d69a5c')
+    o+=P("M-74 -36V-92C-74 -116 -62 -130 -44 -136C-60 -112 -58 -70 -52 -36Z",'#a8713d',opacity='.5')+P("M8 -134C-8 -124 -10 -96 4 -84C24 -84 36 -104 32 -128C26 -138 16 -140 8 -134Z",'#bd8149')+C(52,-122,4,'#2b1410')+P("M58 -92L74 -84L70 -94Z",'#fffaf0')+L("M-74 -104C-84 -96 -86 -84 -82 -74",'#a8713d',5)
+    return o+P("M-46 -139C-30 -144 -10 -143 4 -138L0 -98C-14 -94 -34 -94 -48 -98Z",'#a83c34')+L("M-47 -104C-32 -100 -14 -100 0 -104",'#f2b22c',4)+w(-52)+w(52)
+def lamplotus(k='s'):
+    pet=lambda a,c,s=1:g(0,0,P("M0 0C-15 -16 -14 -46 0 -62C14 -46 15 -16 0 0Z",c),s,rot=a)
+    lotus=pet(-62,'#e58aa8')+pet(62,'#e58aa8')+pet(-34,'#f0a5bd')+pet(34,'#f0a5bd')+pet(0,'#f9c6d4')+pet(-16,'#fbd9e2',.8)+pet(16,'#fbd9e2',.8)
+    o=shade(0,3,120,9)+g(-52,-46,lotus,1.05)+P("M-116 -50H12C8 -14 -20 0 -52 0C-84 0 -112 -14 -116 -50Z",'#5f86a8')+P("M-116 -50H12L10 -40H-114Z",'#8fb2cd')+P("M-116 -50C-112 -14 -84 0 -52 0C-84 -8 -96 -26 -98 -50Z",'#41637f',opacity='.5')
+    o+=C(92,-92,86,f'url(#lg{k})')+R(66,-10,52,10,W3,4)+P("M56 -34H128C124 -16 110 -10 92 -10C74 -10 60 -16 56 -34Z",'#b9603c')+P("M56 -34H128L138 -44L120 -38H56Z",'#cf7650')
+    return o+P("M92 -40C76 -56 82 -76 92 -96C102 -76 108 -56 92 -40Z",'#f2a02c')+P("M92 -42C84 -52 87 -64 92 -76C97 -64 100 -52 92 -42Z",'#ffe9a8')
+def letter(m): return strip(table()+g(474,352,rack(m),1.12)+g(734,354,(seedling,tea,balance,elephant,lamplotus)[m-1](),1.12))
+def blind():
+    "a reed blind let half down between two posts; the light still comes under it"
+    k='s'; o=R(0,0,1200,420,f'url(#sky{k})')+stars(1200,20,170,9)+field(1200,420,340)+palm(400,312,.46)+palm(812,314,.5)+palm(120,306,.8)+palm(1100,304,.7)
+    o+=''.join(P(f"M{x} 200H{x+44}L{x+110} 420H{x+66}Z",f'url(#sh{k})') for x in (330,450,570,690,810))
+    o+=R(292,20,616,196,'#d9b878')+''.join(L(f"M294 {y}H906",'#b98f4e' if i%2 else '#efd6a0',2.6) for i,y in enumerate(range(28,214,8)))
+    o+=''.join(L(f"M{x} 20V214",'#8c2f2b',4) for x in (380,600,820))+R(284,206,632,20,'#b98f4e',10)+R(288,208,624,6,'#efd6a0',3)
+    o+=L("M600 226V262",'#8c2f2b',4)+C(600,268,8,'#8c2f2b')
+    for x in (274,926): o+=R(x-16,0,32,420,W2)+R(x-16,0,12,420,W1)
+    return strip(o+R(0,0,1200,24,W1)+R(0,17,1200,8,W3,opacity='.7')+R(0,384,1200,36,W1)+L("M0 400H520M620 404H1200",W2,2)+g(690,388,cup(0,0,2.4)))
+def rule():
+    "a square, a rule and a string line laid out on the boards: what is agreed before the work starts"
+    o=R(0,0,1200,420,W1)+''.join(L(f"M0 {y}H1200",W2,2.4,opacity='.8') for y in (64,142,220,298,376))+L("M210 64V142M760 142V220M420 220V298M930 298V376M560 0V64",W2,2.4,opacity='.8')
+    o+=''.join(P(f"M{x} 420L{x+150} 0H{x+214}L{x+74} 420Z",'var(--lite)',opacity='.6') for x in (40,300,560,820,1060))
+    sq=P("M0 0H250V44H44V200H0Z",'var(--shade)'); tick=''.join(L(f"M{56+i*16} 2V{14 if i%4 else 22}",'#6b4128',2) for i in range(12))
+    o+=g(364,118,g(8,10,sq)+P("M0 0H250V44H44V200H0Z",'#e0a93a')+L("M4 4H246M4 4V196",'#f7d98a',4)+tick,rot=-7)
+    o+=g(516,304,g(6,9,R(0,-17,330,34,'var(--shade)',3))+R(0,-17,330,34,'#f3ead8',3)+''.join(L(f"M{12+i*18} -15V{-3 if i%5 else 5}",'#6b4128',2) for i in range(18)),rot=-11)
+    o+=L("M660 130C730 96 790 170 850 120",'#2c5a8c',4)+g(866,112,g(4,7,C(0,0,34,'var(--shade)'))+C(0,0,34,'#2f9aa0')+C(0,0,20,'#2c5a8c')+C(0,0,8,'#1f7a80')+L("M-14 -8A16 16 0 0 1 8 -14",'#7fb0dd',3))
+    return strip(o+g(700,214,g(3,6,R(-60,-6,120,12,'var(--shade)',3))+R(-60,-6,104,12,'#a83c34',2)+P("M44 -6L64 -.5L44 6Z",'#f1d3a0'),rot=16))
+def ground(): return foot().replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"',1)
+def look(dark):
+    css=(ROOT/'look.css').read_text(); b=re.search(r'\n:root\[data-theme="dark"\] \{(.*?)\n\}' if dark else r'\n:root \{(.*?)\n\}',css,re.S)[1]
+    return dict(re.findall(r'(--[\w-]+): ([^;]+);',b))
+def still(s,dark):
+    "the same drawing with its colors fixed: a picture file cannot read the page's variables"
+    v={**look(False),**(look(True) if dark else {})}
+    s=re.sub(r'var\((--[\w-]+)\)',lambda m:v[m[1]],s)
+    s=s.replace('class="lit"',f'opacity="{v["--lamp"]}"').replace('class="stars"',f'opacity="{v["--star"]}"')
+    return re.sub(r' (class|style|aria-hidden|focusable)="[^"]*"','',s)
+FILES={**{f'letter-{m}':(lambda m=m:letter(m)) for m in range(1,6)},'privacy':blind,'terms':rule,'ground':ground}
 PAGES={('index.html','km/index.html'):lambda:{'scene':art(),'pillars':pillars(),'plan':plan(),'letters':letters(),'foot':foot()},
     ('bodhisattva.html','km/bodhisattva.html'):lambda:{'top':frame_(),'foot':foot()},
     ('letters/index.html','km/letters/index.html'):lambda:{'top':five(),'foot':foot()},
@@ -243,3 +306,6 @@ if __name__=='__main__':
                 t,c=re.subn(rf'(<!-- art:{k} -->).*?(<!-- /art:{k} -->)',lambda m:m[1]+v+m[2],t,flags=re.S)
                 if c!=1: sys.exit(f'{f}: {c} markers for {k}')
             p.write_text(t); print(f,sum(map(len,drawings.values())),'characters of drawing')
+    for name,make in FILES.items():
+        for t in ('day','night'): (ROOT/'art'/f'{name}-{t}.svg').write_text(still(make(),t=='night')+'\n')
+    print(len(FILES)*2,'picture files')

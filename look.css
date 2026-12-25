@@ -2,6 +2,10 @@
 @font-face { font-family: "Newsreader"; src: url(/fonts/newsreader-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 /* An iPhone's own font draws Khmer with no bold, so a semibold label came out thin (2026-12-23). For Khmer letters only; nothing is downloaded. */
 @font-face { font-family: "Khmer Label"; src: local("Khmer Sangam MN"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC; }
+/* Android 17's own Khmer fonts ignore the weight asked for: every sans comes out hair-thin, every serif bold (2026-12-25). So the Khmer pages
+   carry their own, after Apple's: an iPhone or a Mac downloads nothing. */
+@font-face { font-family: "Khmer Web"; src: url(/fonts/noto-sans-khmer-khmer-400-normal.woff2) format("woff2"); font-weight: 100 500; font-display: swap; unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC; }
+@font-face { font-family: "Khmer Web"; src: url(/fonts/noto-sans-khmer-khmer-600-normal.woff2) format("woff2"); font-weight: 600 900; font-display: swap; unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC; }
 :root {
     color-scheme: light;
     --ink: #1f222b; --ink-soft: #444956; --muted: #636978; --rule: #dfe2ea; --accent: #7a1d1d; --logo: #46484f;
@@ -32,6 +36,7 @@
     --stone: #5b5a6c; --stone1: #74738a; --stone2: #45445a; --far: #2c3a55; --far2: #22304a; --h1: #27355a; --h2: #24404d; --y1: #443e50; --y2: #393342;
     --shade: rgba(0, 0, 0, 0.32); --cloud: #4f588a; --rim: #cfdcff; --glass: #ffdf9a; --lamp: 1; --star: 0.85; --sheet: #d9dcea; --draw: #2c4a80;
 }
+:root:lang(km) { --sans: "Khmer Label", "Khmer Web", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, "Noto Sans Khmer", "Khmer Sangam MN", "Khmer OS Siemreap", sans-serif; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); }
 body { color: var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }

@@ -8,7 +8,7 @@ const ASSETS = [
     "/bodhisattva.html",
     "/site.js",
     "/scene.js?v=1",
-    "/look.css?v=1",
+    "/look.css?v=2",
     "/fonts/newsreader-latin-600-normal.woff2",
     "/her-voice.js?v=2",
     "/km/",

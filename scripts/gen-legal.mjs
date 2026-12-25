@@ -22,8 +22,8 @@
 //   8. the ruled wordings rule 7 holds are read from legal/clauses.json, vendored from legal.333.eco (founder 2026-11-26, "Build
 //      it now"), never typed here; that file matches its lock (scripts/check-clauses.mjs's integrity, offline): a hand edit fails
 //
-// The style, the head's icons and the footer are read from the site's own front page in the same language, so the policy page
-// looks like the site and follows it: change the front page, run this, and the policy page comes along.
+// The style and the footer are read from legal/frame/, the head's icons from the site's own front page: change either, run this,
+// and the policy page comes along.
 // House rules: node built-ins only, assertions that name the fix, non-zero exit.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -173,7 +173,7 @@ const EXTRA_CSS = `
 
 function grab(html, re, what, file) {
     const m = re.exec(html);
-    if (!m) throw new Error(`gen-legal: ${file} has no ${what} to copy (the policy page reads its style, icons and footer from there)`);
+    if (!m) throw new Error(`gen-legal: ${file} has no ${what} to copy (the policy page is built from it)`);
     return m[0];
 }
 
@@ -185,9 +185,10 @@ export function render(root) {
     for (const [lang, text] of [["en", en], ["km", km]]) {
         const f = FRAME[lang], homeFile = lang === "en" ? "index.html" : "km/index.html";
         const home = readFileSync(join(root, homeFile), "utf8");
-        const style = grab(home, /<style>[\s\S]*?<\/style>/, "<style> block", homeFile).replace(/<\/style>$/, `${EXTRA_CSS}</style>`);
+        const frameFile = `legal/frame/${lang}.txt`, frame = readFileSync(join(root, frameFile), "utf8");
+        const style = grab(frame, /<style>[\s\S]*?<\/style>/, "<style> block", frameFile).replace(/<\/style>$/, `${EXTRA_CSS}</style>`);
         const icons = grab(home, /<link rel="manifest"[\s\S]*?rel="icon"[\s\S]*?\/>/, "manifest-to-icon head block", homeFile);
-        const footer = grab(home, /<footer>[\s\S]*?<\/footer>/, "<footer>", homeFile)
+        const footer = grab(frame, /<footer>[\s\S]*?<\/footer>/, "<footer>", frameFile)
             .replace(/<nav class="seg"[\s\S]*?<\/nav>/, (nav) => nav.replace(/href="\/"/, 'href="/privacy/"').replace(/href="\/km\/"/, 'href="/km/privacy/"'));
         const url = `https://${host}${f.path}`;
         const page = `<!doctype html>

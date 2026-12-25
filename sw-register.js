@@ -109,3 +109,11 @@
         );
     });
 })();
+
+// Her logo in the header: one ripple on arrival and on every refresh (founder 2026-12-25). Loaded from here because this
+// script is on every page with the header, and a tag in the letters would change files that are timestamped.
+(function () {
+    var s = document.createElement("script");
+    s.src = "/her-ripple.js?v=1";
+    document.head.appendChild(s);
+})();

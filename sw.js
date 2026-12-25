@@ -2,12 +2,12 @@
 // Caches the two pages and the icon/manifest at install time; serves from
 // cache when available, falls back to network. Bump CACHE on content changes.
 
-const CACHE = "missaquarius-org-v12";
+const CACHE = "missaquarius-org-v13";
 const ASSETS = [
     "/",
     "/bodhisattva.html",
     "/site.js",
-    "/her-voice.js",
+    "/her-voice.js?v=2",
     "/km/",
     "/km/bodhisattva.html",
     "/sw-register.js",

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The front page's drawing: an open pavilion still being built. Four posts, a roof half laid, people at work, daylight between the posts.
-python3 art/pavilion.py -> writes the two compositions (wide, narrow) between the markers in index.html and km/index.html.
+python3 art/pavilion.py -> writes the two compositions (wide, narrow) between the markers in index.html and km/index.html,
+and the inner pages' drawings into theirs.
 Each shape's own attributes are the finished still picture. Nothing moves by itself: the light leans only when the viewer moves
 the pointer or scrolls (scene.js), and never under reduced motion. Colors that change at night are CSS variables (look.css)."""
 import math, pathlib, random, re, sys
@@ -197,11 +198,48 @@ def foot():
 
 def svg(k,w,h,b): return f'<svg class="scene {k}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">{b}</svg>'
 def art(): return svg('wide',1280,720,wide())+svg('narrow',440,560,narrow())
+# ---- the inner pages' own drawings, 640x440
+def pane(k,b): return f'<svg class="pic" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">{defs(k)}{b}</svg>'
+def sky(k,y): return R(0,0,640,440,f'url(#sky{k})')+stars(640,20,y-120,9)+field(640,440,y)
+def sheet(): return R(-118,-78,236,156,'var(--sheet)',4)+L("M-74 -2L-38 -46H30L66 -2ZM-38 -46L-43 -56M30 -46L35 -56M-60 -2V44M52 -2V44M-32 -2V44M24 -2V44M-80 44H72M-86 52H78",'var(--draw)',3)+L("M-51 -16H43M-43 -28H35M-24 -46L-42 -2M-4 -46L-6 -2M16 -46L28 -2",'var(--draw)',1.6,opacity='.7')+L("M-80 64H72M-80 59V69M72 59V69",OX,2)
+def frame_():
+    "the plan pinned up between two posts, and two people looking from it to the work"
+    k='a'; o=sky(k,330)+palm(40,296,.8)+palm(606,300,.62)
+    o+=f'<g class="lean shafts">'+''.join(P(f"M{x} 40H{x+34}L{x+104} 360H{x+60}Z",f'url(#sh{k})') for x in (120,210,300,390,480))+'</g>'
+    for x in (96,544): o+=R(x-14,40,28,332,W2)+R(x-14,40,10,332,W1)+R(x-22,364,44,18,'var(--stone1)',3)+P(f"M{x-14} 104L{x-50} 44H{x+50}L{x+14} 104V86L{x+30} 54H{x-30}L{x-14} 86Z",W3)
+    o+=R(20,20,600,26,W1,4)+R(20,38,600,8,W3,3,opacity='.7')+shade(320,404,230,13)
+    o+=L("M226 46V92M414 46V92",W3,3)+g(320,166,R(-134,-82,268,10,W1,4)+R(-112,-66,236,156,'var(--shade)',4)+sheet())
+    lady=worker('mother','#d9774a','#b25a33','#4a5a8c','#394775',{'e':(40,-168),'h':(84,-196),'nod':-6})
+    man=worker('boy','#2f9aa0','#1f7a80','#46587f','#34436a',{'e':(36,-150),'h':(50,-112),'nod':-8})
+    return pane(k,o+g(172,408,lady,.86)+g(478,410,man+krama(2,-222),.88,flip=True)+tuft(40,416)+tuft(596,420,.9))
+def boards2(): return R(0,0,640,440,W1)+''.join(L(f"M{n(320+(i-6)*86)} 440L{n(320+(i-6)*66)} 0",W2,2,opacity='.8') for i in range(13))+'<g class="lean floor">'+''.join(P(f"M{x} 440L{x+80} 0H{x+134}L{x+80} 440Z",'var(--lite)',opacity='.7') for x in (-20,130,280,430,580))+'</g>'
+def five():
+    "five letters laid out on the floor, one of them open"
+    k='e'; env=lambda c,d: R(-84,-52,168,104,c,5)+L("M-82 -50L0 12L82 -50",d,3)
+    seal=C(0,8,11,'#a83c34')+C(-3,5,3,'#d06a5c')
+    o=boards2()
+    for x,y,a,c,d in ((150,104,-11,'#e4d3b4','#c5ae86'),(356,86,5,'#f3ead8','#cbb892'),(132,262,7,'#f3ead8','#cbb892'),(520,196,10,'#e4d3b4','#c5ae86')): o+=g(x+5,y+9,R(-84,-52,168,104,'var(--shade)',6),rot=a)+g(x,y,env(c,d)+seal,rot=a)
+    o+=g(347,286,R(-104,-118,208,222,'var(--shade)',4),rot=-3)+g(340,276,R(-104,-118,208,222,'var(--sheet)',4)+L("M-78 -86H-16M-78 -58H76M-78 -36H64M-78 -14H78M-78 8H58M-78 30H72M-78 52H20",'#a89f90',3.4)+L("M22 82c10 -14 18 6 28 -6s14 2 24 -4",'var(--draw)',3),rot=-3)
+    return pane(k,o+g(560,356,cup(0,0,2.3))+g(80,388,R(-60,-5,104,10,'#46587f',2)+P("M44 -5L62 -.5L44 5Z",'#f1d3a0'),rot=-18))
+def keys():
+    "two identical keys on two hooks, side by side"
+    k='k'; o=sky(k,344)+palm(66,310,.8)+palm(588,314,.6)
+    o+=f'<g class="lean shafts">'+''.join(P(f"M{x} 100H{x+36}L{x+100} 390H{x+58}Z",f'url(#sh{k})') for x in (70,190,310,430))+'</g>'
+    o+=R(0,52,640,58,W1)+R(0,98,640,12,W3,opacity='.7')+L("M0 70H210M260 82H470M520 68H640",W2,2.4)
+    key=C(0,46,34,'#e0a93a')+C(0,46,17,'var(--k2)')+R(-7,76,14,132,'#e0a93a',4)+R(5,158,28,13,'#e0a93a',2)+R(5,184,20,13,'#e0a93a',2)+L("M-22 30C-14 20 0 17 12 21M-3 84V200",'#f7d98a',4)
+    hook=L("M0 -22V-2C0 14 20 14 20 0",'#4b3a33',6)
+    for x in (222,418): o+=g(x,100,g(6,-8,key)+hook+C(0,-24,6,'#4b3a33'))
+    return pane(k,o+L("M266 206H374",'var(--draw)',3,**{'stroke-dasharray':'2 11'})+tuft(150,410)+tuft(500,416,.9))
+PAGES={('index.html','km/index.html'):lambda:{'scene':art(),'pillars':pillars(),'plan':plan(),'letters':letters(),'foot':foot()},
+    ('bodhisattva.html','km/bodhisattva.html'):lambda:{'top':frame_(),'foot':foot()},
+    ('letters/index.html','km/letters/index.html'):lambda:{'top':five(),'foot':foot()},
+    ('key/index.html','km/key/index.html'):lambda:{'top':keys(),'foot':foot()}}
 if __name__=='__main__':
-    drawings={'scene':art(),'pillars':pillars(),'plan':plan(),'letters':letters(),'foot':foot()}
-    for f in ('index.html','km/index.html'):
-        p=ROOT/f; t=p.read_text()
-        for k,v in drawings.items():
-            t,c=re.subn(rf'(<!-- art:{k} -->).*?(<!-- /art:{k} -->)',lambda m:m[1]+v+m[2],t,flags=re.S)
-            if c!=1: sys.exit(f'{f}: {c} markers for {k}')
-        p.write_text(t); print(f,sum(map(len,drawings.values())),'characters of drawing')
+    for files,make in PAGES.items():
+        drawings=make()
+        for f in files:
+            p=ROOT/f; t=p.read_text()
+            for k,v in drawings.items():
+                t,c=re.subn(rf'(<!-- art:{k} -->).*?(<!-- /art:{k} -->)',lambda m:m[1]+v+m[2],t,flags=re.S)
+                if c!=1: sys.exit(f'{f}: {c} markers for {k}')
+            p.write_text(t); print(f,sum(map(len,drawings.values())),'characters of drawing')

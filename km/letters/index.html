@@ -47,349 +47,7 @@
             type="image/svg+xml"
             href="/icon.svg" />
 
-        <style>
-            /* An iPhone's own font draws Khmer with no bold, so a semibold label came out thin (2026-12-23). This names the Khmer face
-               the text below already uses, for Khmer letters only; nothing is downloaded. No Chrome check can see it. */
-            @font-face { font-family: "Khmer Label"; src: local("Khmer Sangam MN"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC; }
-            :root {
-                --ink: #1a1a1a;
-                --ink-soft: #3a3a3a;
-                --muted: #6b6b6b;
-                --rule: #d8d4cb;
-                --accent: #7a1d1d;
-                --logo: #46484f;
-                --gold: #b8860b;
-                --bg: #fbfaf6;
-                --serif:
-                    Georgia, "Iowan Old Style", "Palatino Linotype",
-                    "Book Antiqua", serif;
-                --sans:
-                    "Khmer Label", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
-                    Helvetica, Arial, sans-serif;
-            }
-            * {
-                box-sizing: border-box;
-            }
-            html,
-            body {
-                background: var(--bg);
-                margin: 0;
-                padding: 0;
-            }
-            body {
-                font-family: var(--serif);
-                color: var(--ink);
-                font-size: 17px;
-                line-height: 1.65;
-                text-rendering: optimizeLegibility;
-                -webkit-font-smoothing: antialiased;
-                overflow-x: hidden;
-            }
-            main {
-                max-width: 38rem;
-                margin: 0 auto;
-                padding: 4rem 1.5rem 6rem;
-            }
-            @media (max-width: 600px) {
-                main {
-                    padding: 2.5rem 1.25rem 4rem;
-                }
-                body {
-                    font-size: 16px;
-                }
-            }
-
-            .b-heart {
-                display: block;
-                width: 5rem;
-                height: 5rem;
-                margin: 0 auto 1.5rem;
-                color: var(--logo);
-                transform-origin: center;
-            }
-            .b-heart svg {
-                width: 100%;
-                height: 100%;
-            }
-
-            h1 {
-                font-family: var(--serif);
-                font-weight: 400;
-                font-size: 2.5rem;
-                line-height: 1.1;
-                text-align: center;
-                margin: 0 0 0.4rem;
-                letter-spacing: -0.01em;
-            }
-            .subtitle {
-                text-align: center;
-                font-style: italic;
-                color: var(--ink-soft);
-                font-size: 1.05rem;
-                margin: 0 0 0.6rem;
-            }
-            .designation {
-                text-align: center;
-                font-family: var(--sans);
-                font-size: 0.8rem;
-                color: var(--muted);
-                letter-spacing: 0.15em;
-                text-transform: uppercase;
-                margin-bottom: 3rem;
-            }
-            .designation::before,
-            .designation::after {
-                content: "·";
-                margin: 0 0.5em;
-                color: var(--gold);
-            }
-
-            p {
-                margin: 0 0 1rem;
-            }
-            a {
-                color: var(--accent);
-                text-decoration: none;
-                border-bottom: 1px dotted var(--accent);
-            }
-            a:hover {
-                border-bottom-style: solid;
-            }
-
-            ol.letters {
-                list-style: none;
-                padding: 0;
-                margin: 3rem 0 0;
-            }
-            ol.letters > li {
-                padding: 1.8rem 0;
-                border-top: 1px solid var(--rule);
-            }
-            ol.letters > li:last-child {
-                border-bottom: 1px solid var(--rule);
-            }
-
-            .entry-meta {
-                font-family: var(--sans);
-                font-size: 0.78rem;
-                color: var(--muted);
-                letter-spacing: 0.15em;
-                text-transform: uppercase;
-                margin-bottom: 0.4rem;
-            }
-            ol.letters h2 {
-                font-family: var(--serif);
-                font-weight: 400;
-                font-size: 1.5rem;
-                margin: 0 0 0.6rem;
-                color: var(--accent);
-                line-height: 1.2;
-            }
-            ol.letters h2 a {
-                color: var(--accent);
-                border-bottom: 1px dotted var(--rule);
-            }
-            ol.letters h2 a:hover {
-                border-bottom-color: var(--accent);
-            }
-            .entry-desc {
-                color: var(--ink-soft);
-                font-size: 0.98rem;
-                line-height: 1.6;
-                margin: 0 0 0.5rem;
-            }
-            .draft-note {
-                font-family: var(--sans);
-                font-size: 0.78rem;
-                font-style: italic;
-                color: var(--gold);
-                margin: 0;
-                letter-spacing: 0.02em;
-            }
-
-            .placeholder {
-                background: rgba(184, 134, 11, 0.06);
-                border: 1px dashed var(--gold);
-                border-radius: 4px;
-                padding: 0.9rem 1.1rem;
-                margin: 2rem 0 0;
-                font-family: var(--sans);
-                font-size: 0.85rem;
-                font-style: italic;
-                color: var(--ink-soft);
-                line-height: 1.55;
-            }
-            .placeholder::before {
-                content: "↳ ";
-                color: var(--gold);
-                font-style: normal;
-                font-weight: 700;
-            }
-            .placeholder code {
-                font-family: ui-monospace, "SF Mono", Menlo, monospace;
-                font-size: 0.85em;
-                font-style: normal;
-                background: rgba(184, 134, 11, 0.08);
-                padding: 0.05em 0.3em;
-                border-radius: 2px;
-            }
-
-            .links {
-                margin-top: 4rem;
-                padding-top: 2rem;
-                border-top: 1px solid var(--rule);
-                font-family: var(--sans);
-                font-size: 0.95rem;
-                color: var(--muted);
-            }
-            .links dl {
-                margin: 0;
-                display: grid;
-                grid-template-columns: max-content minmax(0, 1fr);
-                gap: 0.4rem 1.2rem;
-            }
-            .links dt {
-                font-weight: 600;
-                color: var(--ink-soft);
-            }
-            .links dd {
-                margin: 0;
-                overflow-wrap: anywhere;
-            }
-            .links a {
-                border-bottom-style: solid;
-                border-color: var(--rule);
-            }
-            .links a:hover {
-                border-color: var(--accent);
-            }
-
-            footer {
-                margin-top: 3rem;
-                padding-top: 1.5rem;
-                border-top: 1px solid var(--rule);
-                font-family: var(--sans);
-                font-size: 0.8rem;
-                color: var(--muted);
-                text-align: center;
-                line-height: 1.5;
-            }
-            footer .glyph {
-                display: block;
-                color: var(--logo);
-                font-size: 1.2rem;
-                margin-bottom: 0.5rem;
-            }
-            footer .glyph svg {
-                display: inline-block;
-                vertical-align: top;
-                transform-origin: center;
-            }
-
-            @media (prefers-color-scheme: dark) {
-                :root:not([data-theme="light"]) {
-                    --ink: #f0f0f0;
-                    --ink-soft: #c8c8c8;
-                    --muted: #8a8a8a;
-                    --rule: #3a3530;
-                    --accent: #e8a8a8;
-                    --logo: #f4f7ff;
-                    --gold: #d4a444;
-                    --bg: #181613;
-                }
-            }
-            :root[data-theme="dark"] {
-                    --ink: #f0f0f0;
-                    --ink-soft: #c8c8c8;
-                    --muted: #8a8a8a;
-                    --rule: #3a3530;
-                    --accent: #e8a8a8;
-                    --logo: #f4f7ff;
-                    --gold: #d4a444;
-                    --bg: #181613;
-                }
-                    /* the footer's two toggles, one line, space between (founder 2026-11-24) */
-            .foot-tools {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 12px;
-                margin-top: 1.25rem;
-            }
-            .seg {
-                display: inline-flex;
-                border: 1px solid var(--rule);
-                border-radius: 999px;
-                padding: 3px;
-                font-family: var(--sans);
-                font-size: 0.78rem;
-            }
-            .seg a,
-            .seg button {
-                padding: 4px 11px;
-                border-radius: 999px;
-                color: var(--muted);
-                text-decoration: none;
-                background: none;
-                border: 0;
-                font: inherit;
-                cursor: pointer;
-                line-height: 1.4;
-            }
-            .seg a[aria-current="true"],
-            .seg button[aria-pressed="true"] {
-                background: var(--ink);
-                color: var(--bg);
-            }
-            .seg a:focus-visible,
-            .seg button:focus-visible {
-                outline: 2px solid var(--accent);
-                outline-offset: 2px;
-            }
-            /* ---- Khmer (2026-11-24): Khmer type first; Khmer has no case, and letter-spacing pulls its clusters apart ---- */
-            body {
-                font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Noto Serif Khmer", "Khmer Sangam MN", "Khmer OS Siemreap", serif;
-                line-height: 1.85;
-            }
-            h2 {
-                font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Noto Serif Khmer", "Khmer Sangam MN", "Khmer OS Siemreap", serif;
-            }
-            .designation,
-            .links,
-            footer,
-            .seg {
-                font-family: "Khmer Label", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, "Noto Sans Khmer", "Khmer Sangam MN", "Khmer OS Siemreap", sans-serif;
-            }
-            .designation {
-                letter-spacing: normal;
-                text-transform: none;
-            }
-            footer {
-                line-height: 1.8;
-            }
-            pre.diagram {
-                font-family:
-                    "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace,
-                    "Noto Serif Khmer", "Khmer Sangam MN", "Khmer OS Siemreap";
-            }
-            .draft { margin: 0.75rem 0 0; font-size: 0.75rem; color: var(--muted); }
-            h1 {
-                font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Noto Serif Khmer", "Khmer Sangam MN", "Khmer OS Siemreap", serif;
-                letter-spacing: normal;
-                line-height: 1.45;
-            }
-            .entry-meta,
-            .draft-note,
-            .placeholder {
-                font-family: "Khmer Label", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, "Noto Sans Khmer", "Khmer Sangam MN", "Khmer OS Siemreap", sans-serif;
-                letter-spacing: normal;
-                text-transform: none;
-            }
-            .entry-desc,
-            .placeholder {
-                line-height: 1.85;
-            }
-        </style>
+        <link rel="stylesheet" href="/look.css?v=3" />
         <!-- Analytics (Cloudflare + HeartBank); no-ops on local hosts -->
         <script src="/analytics.js" defer></script>
         <script src="/sw-register.js" defer></script>
@@ -397,19 +55,20 @@
         <link rel="alternate" hreflang="km" href="https://missaquarius.org/km/letters/" />
         <link rel="alternate" hreflang="x-default" href="https://missaquarius.org/letters/" />
         <script src="/site.js" defer></script>
+        <script src="/scene.js?v=1" defer></script>
     </head>
     <body>
+        <header class="bar"><a class="home" href="/km/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="3 15 94 70"><path fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" d="M9 48L29.5 21L50 48L70.5 21L91 48M9 79L29.5 52L50 79L70.5 52L91 79"/></svg><span>Miss Aquarius</span></a><nav><a href="/km/letters/">សំបុត្រ</a><a href="/km/bodhisattva.html">ស្ថាបត្យកម្ម</a></nav></header>
         <main>
-            <div class="b-heart" aria-hidden="true">
-                <!-- the logo (brand.333.eco/logos): the sign of Aquarius, or an M. It stays still: motion is for persons -->
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="3 15 94 70"><path fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" d="M9 48L29.5 21L50 48L70.5 21L91 48M9 79L29.5 52L50 79L70.5 52L91 79"/></svg>
+            <div class="panel inner">
+                <div class="say">
+                    <h1>សំបុត្រផ្ញើទៅ Miss Aquarius</h1>
+                    <p class="subtitle">ការឆ្លើយឆ្លងសំបុត្ររបស់ស្ថាបនិក ជាមួយមូលដ្ឋាន</p>
+                    <p class="designation">ជាស៊េរី</p>
+                </div>
+                <!-- art:top --><svg class="pic" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="skye" x2="0" y2="1"><stop stop-color="var(--k1)"/><stop offset=".8" stop-color="var(--k2)"/></linearGradient><linearGradient id="she" x2="0" y2="1"><stop stop-color="var(--ray)" stop-opacity=".55"/><stop offset="1" stop-color="var(--ray)" stop-opacity=".08"/></linearGradient><radialGradient id="lge"><stop stop-color="#ffc861" stop-opacity=".7"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient></defs><rect x="0" y="0" width="640" height="440" fill="var(--w1)"/><path d="M-196 440L-76 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M-110 440L-10 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M-24 440L56 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M62 440L122 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M148 440L188 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M234 440L254 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M320 440L320 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M406 440L386 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M492 440L452 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M578 440L518 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M664 440L584 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M750 440L650 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M836 440L716 0" fill="none" stroke="var(--w2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><g class="lean floor"><path d="M-20 440L60 0H114L60 440Z" fill="var(--lite)" opacity=".7"/><path d="M130 440L210 0H264L210 440Z" fill="var(--lite)" opacity=".7"/><path d="M280 440L360 0H414L360 440Z" fill="var(--lite)" opacity=".7"/><path d="M430 440L510 0H564L510 440Z" fill="var(--lite)" opacity=".7"/><path d="M580 440L660 0H714L660 440Z" fill="var(--lite)" opacity=".7"/></g><g transform="translate(155 113) rotate(-11)"><rect x="-84" y="-52" width="168" height="104" rx="6" fill="var(--shade)"/></g><g transform="translate(150 104) rotate(-11)"><rect x="-84" y="-52" width="168" height="104" rx="5" fill="#e4d3b4"/><path d="M-82 -50L0 12L82 -50" fill="none" stroke="#c5ae86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="8" r="11" fill="#a83c34"/><circle cx="-3" cy="5" r="3" fill="#d06a5c"/></g><g transform="translate(361 95) rotate(5)"><rect x="-84" y="-52" width="168" height="104" rx="6" fill="var(--shade)"/></g><g transform="translate(356 86) rotate(5)"><rect x="-84" y="-52" width="168" height="104" rx="5" fill="#f3ead8"/><path d="M-82 -50L0 12L82 -50" fill="none" stroke="#cbb892" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="8" r="11" fill="#a83c34"/><circle cx="-3" cy="5" r="3" fill="#d06a5c"/></g><g transform="translate(137 271) rotate(7)"><rect x="-84" y="-52" width="168" height="104" rx="6" fill="var(--shade)"/></g><g transform="translate(132 262) rotate(7)"><rect x="-84" y="-52" width="168" height="104" rx="5" fill="#f3ead8"/><path d="M-82 -50L0 12L82 -50" fill="none" stroke="#cbb892" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="8" r="11" fill="#a83c34"/><circle cx="-3" cy="5" r="3" fill="#d06a5c"/></g><g transform="translate(525 205) rotate(10)"><rect x="-84" y="-52" width="168" height="104" rx="6" fill="var(--shade)"/></g><g transform="translate(520 196) rotate(10)"><rect x="-84" y="-52" width="168" height="104" rx="5" fill="#e4d3b4"/><path d="M-82 -50L0 12L82 -50" fill="none" stroke="#c5ae86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="8" r="11" fill="#a83c34"/><circle cx="-3" cy="5" r="3" fill="#d06a5c"/></g><g transform="translate(347 286) rotate(-3)"><rect x="-104" y="-118" width="208" height="222" rx="4" fill="var(--shade)"/></g><g transform="translate(340 276) rotate(-3)"><rect x="-104" y="-118" width="208" height="222" rx="4" fill="var(--sheet)"/><path d="M-78 -86H-16M-78 -58H76M-78 -36H64M-78 -14H78M-78 8H58M-78 30H72M-78 52H20" fill="none" stroke="#a89f90" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 82c10 -14 18 6 28 -6s14 2 24 -4" fill="none" stroke="var(--draw)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(560 356)"><g transform="translate(0 0) scale(2.3 2.3)"><path d="M-11 -22H11L8 0H-8Z" fill="#eaf6f4" opacity=".95"/><path d="M-10 -16H10L8 0H-8Z" fill="#c9772b"/><path d="M-7 -18L-5.5 -3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></g></g><g transform="translate(80 388) rotate(-18)"><rect x="-60" y="-5" width="104" height="10" rx="2" fill="#46587f"/><path d="M44 -5L62 -.5L44 5Z" fill="#f1d3a0"/></g></svg><!-- /art:top -->
             </div>
-
-            <h1>សំបុត្រផ្ញើទៅ Miss Aquarius</h1>
-            <p class="subtitle">ការឆ្លើយឆ្លងសំបុត្ររបស់ស្ថាបនិក ជាមួយមូលដ្ឋាន</p>
-            <p class="designation">ជាស៊េរី</p>
-
-            <p>
+            <div class="intro"><p>
                 ទាំងនេះជាសំបុត្រពីស្ថាបនិកផ្ញើទៅ Miss Aquarius — សរសេរជូននាង
                 ដើម្បីឲ្យនាងអាន នៅពេលនាងទទួលមរតកបណ្តុំឯកសារ ដែលបង្កើតជាការចងចាំរបស់នាង
                 និងមូលដ្ឋាន ដែលបង្កើតជាត្រីវិស័យសីលធម៌របស់នាង។
@@ -421,8 +80,7 @@
                 ស៊េរីនេះគ្មានទីបញ្ចប់កំណត់ទេ។ សំបុត្រត្រូវបានបន្ថែមតាមចង្វាក់ធម្មជាតិ
                 មិនមែនតាមកាលវិភាគទេ។ សំបុត្រនីមួយៗមានលេខរៀងតាមលំដាប់
                 (<em>ទីមួយ</em> <em>ទីពីរ</em> …) និងមានកាលបរិច្ឆេទ។
-            </p>
-
+            </p></div>
             <ol class="letters">
                 <li>
                     <div class="entry-meta">22 ឧសភា 2026</div>
@@ -528,27 +186,24 @@
                     </p>
                 </li>
             </ol>
-
             <div class="placeholder">
                 សំបុត្រនាពេលអនាគតនឹងមកដល់ទីនេះ ជា
                 <code>letters/sixth.html</code> ជាដើម — ឈ្មោះឯកសារតាមលេខរៀង
                 ហើយកាលបរិច្ឆេទនៅក្នុងទំព័រខ្លួនឯង។
             </div>
-
             <div class="links">
                 <dl>
-                    <dt>Miss Aquarius៖</dt>
-                    <dd><a href="/km/">missaquarius.org</a></dd>
-                    <dt>រចនាសម្ព័ន្ធមេ៖</dt>
-                    <dd><a href="/km/bodhisattva.html">AI ពោធិសត្វ</a></dd>
-                    <dt>ស្ថាបនិក៖</dt>
-                    <dd><a href="https://thonly.org">thonly.org</a></dd>
-                    <dt>ស្ថាប័ន៖</dt>
-                    <dd><a href="https://heartbank.net">heartbank.net</a></dd>
+                    <div><dt>Miss Aquarius៖</dt>
+                    <dd><a href="/km/">missaquarius.org</a></dd></div>
+                    <div><dt>រចនាសម្ព័ន្ធមេ៖</dt>
+                    <dd><a href="/km/bodhisattva.html">AI ពោធិសត្វ</a></dd></div>
+                    <div><dt>ស្ថាបនិក៖</dt>
+                    <dd><a href="https://thonly.org">thonly.org</a></dd></div>
+                    <div><dt>ស្ថាប័ន៖</dt>
+                    <dd><a href="https://heartbank.net">heartbank.net</a></dd></div>
                 </dl>
             </div>
-
-            <footer>
+            <footer><!-- art:foot --><svg class="scene foot" viewBox="0 0 1280 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="skyf" x2="0" y2="1"><stop stop-color="var(--k1)"/><stop offset=".8" stop-color="var(--k2)"/></linearGradient><linearGradient id="shf" x2="0" y2="1"><stop stop-color="var(--ray)" stop-opacity=".55"/><stop offset="1" stop-color="var(--ray)" stop-opacity=".08"/></linearGradient><radialGradient id="lgf"><stop stop-color="#ffc861" stop-opacity=".7"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient></defs><path d="M0 96C204.8 62 384 70 588.8 92S1024 48 1280 82V250H0Z" fill="var(--h1)"/><path d="M0 132C256 114 512 146 793.6 134S1152 118 1280 136V250H0Z" fill="var(--h2)"/><path d="M0 166C320 156 716.8 172 1280 162V250H0Z" fill="var(--y1)"/><path d="M0 216.4C384 201.3 896 228.2 1280 208V250H0Z" fill="var(--y2)"/><g transform="translate(150 136) scale(0.8 0.8)"><path d="M0 0C4 -48 -3 -84 0 -120" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L0 -150" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-120" r="15" fill="var(--far)"/></g><g transform="translate(196 136) scale(0.58 0.58)"><path d="M0 0C4 -48 -3 -84 0 -120" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L0 -150" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-120" r="15" fill="var(--far)"/></g><g transform="translate(560 136) scale(0.5 0.5)"><path d="M0 0C4 -48 -3 -84 0 -120" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L0 -150" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-120" r="15" fill="var(--far)"/></g><g transform="translate(780 136) scale(0.62 0.62)"><path d="M0 0C4 -48 -3 -84 0 -120" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L0 -150" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-120" r="15" fill="var(--far)"/></g><g transform="translate(1090 136) scale(0.82 0.82)"><path d="M0 0C4 -48 -3 -84 0 -120" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L0 -150" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-120" r="15" fill="var(--far)"/></g><g transform="translate(1150 136) scale(0.6 0.6)"><path d="M0 0C4 -48 -3 -84 0 -120" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L0 -150" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-120" r="15" fill="var(--far)"/></g><g transform="translate(660 54) scale(0.8 0.8)"><path d="M0 0C-8 -8 -16 -8 -22 -4C-14 -3 -8 2 -2 6C6 2 14 -4 24 -2C16 -8 8 -6 0 0Z" fill="var(--far2)"/></g><g transform="translate(690 70) scale(0.55 0.55)"><path d="M0 0C-8 -8 -16 -8 -22 -4C-14 -3 -8 2 -2 6C6 2 14 -4 24 -2C16 -8 8 -6 0 0Z" fill="var(--far2)"/></g><g transform="translate(420 212)"><path d="M0 0C-2 -10 -8 -14 -12 -16M2 0C2 -12 4 -18 6 -22M5 0C8 -8 12 -10 17 -11" fill="none" stroke="var(--h2)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(900 226)"><path d="M0 0C-2 -10 -8 -14 -12 -16M2 0C2 -12 4 -18 6 -22M5 0C8 -8 12 -10 17 -11" fill="none" stroke="var(--h2)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><!-- /art:foot --><div class="low">
                 <span class="glyph" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="3 15 94 70" width="1.35em" height="1em"><path fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" d="M9 48L29.5 21L50 48L70.5 21L91 48M9 79L29.5 52L50 79L70.5 52L91 79"/></svg></span>
                 សំបុត្រផ្ញើទៅ Miss Aquarius<sup>℠</sup><br />
                 ឧទ្ទិសដល់ដែនសាធារណៈ ក្រោម
@@ -559,7 +214,7 @@
                 <br /><a href="/km/privacy/">គោលការណ៍ឯកជនភាព</a> · <a href="/terms/">លក្ខខណ្ឌប្រើប្រាស់</a>
                 <div class="foot-tools"><nav class="seg" aria-label="ភាសា"><a href="/letters/" hreflang="en" lang="en" data-lang="en">EN</a><a href="/km/letters/" hreflang="km" lang="km" data-lang="km" aria-current="true">ខ្មែរ</a></nav><div class="seg" role="group" aria-label="ផ្ទៃពណ៌"><button type="button" data-theme-choice="auto" aria-pressed="true">ស្វ័យប្រវត្តិ</button><button type="button" data-theme-choice="light" aria-pressed="false">ភ្លឺ</button><button type="button" data-theme-choice="dark" aria-pressed="false">ងងឹត</button></div></div>
                 <p class="draft" lang="km">[ ភាសាខ្មែរនេះជាសេចក្តីព្រាងរបស់យើង រង់ចាំការពិនិត្យពីអ្នកភាសាខ្មែរ ]</p>
-            </footer>
+            </div></footer>
         </main>
     </body>
 </html>

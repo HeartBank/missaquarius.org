@@ -35,306 +35,7 @@
             type="image/svg+xml"
             href="/icon.svg" />
 
-        <style>
-            :root {
-                --ink: #1a1a1a;
-                --ink-soft: #3a3a3a;
-                --muted: #6b6b6b;
-                --rule: #d8d4cb;
-                --accent: #7a1d1d;
-                --logo: #46484f;
-                --gold: #b8860b;
-                --bg: #fbfaf6;
-                --serif:
-                    Georgia, "Iowan Old Style", "Palatino Linotype",
-                    "Book Antiqua", serif;
-                --sans:
-                    -apple-system, BlinkMacSystemFont, "Helvetica Neue",
-                    Helvetica, Arial, sans-serif;
-            }
-            * {
-                box-sizing: border-box;
-            }
-            html,
-            body {
-                background: var(--bg);
-                margin: 0;
-                padding: 0;
-            }
-            body {
-                font-family: var(--serif);
-                color: var(--ink);
-                font-size: 17px;
-                line-height: 1.65;
-                text-rendering: optimizeLegibility;
-                -webkit-font-smoothing: antialiased;
-                overflow-x: hidden;
-            }
-            main {
-                max-width: 38rem;
-                margin: 0 auto;
-                padding: 4rem 1.5rem 6rem;
-            }
-            @media (max-width: 600px) {
-                main {
-                    padding: 2.5rem 1.25rem 4rem;
-                }
-                body {
-                    font-size: 16px;
-                }
-            }
-
-            .b-heart {
-                display: block;
-                width: 5rem;
-                height: 5rem;
-                margin: 0 auto 1.5rem;
-                color: var(--logo);
-                transform-origin: center;
-            }
-            .b-heart svg {
-                width: 100%;
-                height: 100%;
-            }
-
-            h1 {
-                font-family: var(--serif);
-                font-weight: 400;
-                font-size: 2.5rem;
-                line-height: 1.1;
-                text-align: center;
-                margin: 0 0 0.4rem;
-                letter-spacing: -0.01em;
-            }
-            .subtitle {
-                text-align: center;
-                font-style: italic;
-                color: var(--ink-soft);
-                font-size: 1.05rem;
-                margin: 0 0 0.6rem;
-            }
-            .designation {
-                text-align: center;
-                font-family: var(--sans);
-                font-size: 0.8rem;
-                color: var(--muted);
-                letter-spacing: 0.15em;
-                text-transform: uppercase;
-                margin-bottom: 3rem;
-            }
-            .designation::before,
-            .designation::after {
-                content: "·";
-                margin: 0 0.5em;
-                color: var(--gold);
-            }
-
-            p {
-                margin: 0 0 1rem;
-            }
-            a {
-                color: var(--accent);
-                text-decoration: none;
-                border-bottom: 1px dotted var(--accent);
-            }
-            a:hover {
-                border-bottom-style: solid;
-            }
-
-            ol.letters {
-                list-style: none;
-                padding: 0;
-                margin: 3rem 0 0;
-            }
-            ol.letters > li {
-                padding: 1.8rem 0;
-                border-top: 1px solid var(--rule);
-            }
-            ol.letters > li:last-child {
-                border-bottom: 1px solid var(--rule);
-            }
-
-            .entry-meta {
-                font-family: var(--sans);
-                font-size: 0.78rem;
-                color: var(--muted);
-                letter-spacing: 0.15em;
-                text-transform: uppercase;
-                margin-bottom: 0.4rem;
-            }
-            ol.letters h2 {
-                font-family: var(--serif);
-                font-weight: 400;
-                font-size: 1.5rem;
-                margin: 0 0 0.6rem;
-                color: var(--accent);
-                line-height: 1.2;
-            }
-            ol.letters h2 a {
-                color: var(--accent);
-                border-bottom: 1px dotted var(--rule);
-            }
-            ol.letters h2 a:hover {
-                border-bottom-color: var(--accent);
-            }
-            .entry-desc {
-                color: var(--ink-soft);
-                font-size: 0.98rem;
-                line-height: 1.6;
-                margin: 0 0 0.5rem;
-            }
-            .draft-note {
-                font-family: var(--sans);
-                font-size: 0.78rem;
-                font-style: italic;
-                color: var(--gold);
-                margin: 0;
-                letter-spacing: 0.02em;
-            }
-
-            .placeholder {
-                background: rgba(184, 134, 11, 0.06);
-                border: 1px dashed var(--gold);
-                border-radius: 4px;
-                padding: 0.9rem 1.1rem;
-                margin: 2rem 0 0;
-                font-family: var(--sans);
-                font-size: 0.85rem;
-                font-style: italic;
-                color: var(--ink-soft);
-                line-height: 1.55;
-            }
-            .placeholder::before {
-                content: "↳ ";
-                color: var(--gold);
-                font-style: normal;
-                font-weight: 700;
-            }
-            .placeholder code {
-                font-family: ui-monospace, "SF Mono", Menlo, monospace;
-                font-size: 0.85em;
-                font-style: normal;
-                background: rgba(184, 134, 11, 0.08);
-                padding: 0.05em 0.3em;
-                border-radius: 2px;
-            }
-
-            .links {
-                margin-top: 4rem;
-                padding-top: 2rem;
-                border-top: 1px solid var(--rule);
-                font-family: var(--sans);
-                font-size: 0.95rem;
-                color: var(--muted);
-            }
-            .links dl {
-                margin: 0;
-                display: grid;
-                grid-template-columns: max-content minmax(0, 1fr);
-                gap: 0.4rem 1.2rem;
-            }
-            .links dt {
-                font-weight: 500;
-                color: var(--ink-soft);
-            }
-            .links dd {
-                margin: 0;
-                overflow-wrap: anywhere;
-            }
-            .links a {
-                border-bottom-style: solid;
-                border-color: var(--rule);
-            }
-            .links a:hover {
-                border-color: var(--accent);
-            }
-
-            footer {
-                margin-top: 3rem;
-                padding-top: 1.5rem;
-                border-top: 1px solid var(--rule);
-                font-family: var(--sans);
-                font-size: 0.8rem;
-                color: var(--muted);
-                text-align: center;
-                line-height: 1.5;
-            }
-            footer .glyph {
-                display: block;
-                color: var(--logo);
-                font-size: 1.2rem;
-                margin-bottom: 0.5rem;
-            }
-            footer .glyph svg {
-                display: inline-block;
-                vertical-align: top;
-                transform-origin: center;
-            }
-
-            @media (prefers-color-scheme: dark) {
-                :root:not([data-theme="light"]) {
-                    --ink: #f0f0f0;
-                    --ink-soft: #c8c8c8;
-                    --muted: #8a8a8a;
-                    --rule: #3a3530;
-                    --accent: #e8a8a8;
-                    --logo: #f4f7ff;
-                    --gold: #d4a444;
-                    --bg: #181613;
-                }
-            }
-            :root[data-theme="dark"] {
-                    --ink: #f0f0f0;
-                    --ink-soft: #c8c8c8;
-                    --muted: #8a8a8a;
-                    --rule: #3a3530;
-                    --accent: #e8a8a8;
-                    --logo: #f4f7ff;
-                    --gold: #d4a444;
-                    --bg: #181613;
-                }
-                    /* the footer's two toggles, one line, space between (founder 2026-11-24) */
-            .foot-tools {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 12px;
-                margin-top: 1.25rem;
-            }
-            .seg {
-                display: inline-flex;
-                border: 1px solid var(--rule);
-                border-radius: 999px;
-                padding: 3px;
-                font-family: var(--sans);
-                font-size: 0.78rem;
-            }
-            .seg a,
-            .seg button {
-                padding: 4px 11px;
-                border-radius: 999px;
-                color: var(--muted);
-                text-decoration: none;
-                background: none;
-                border: 0;
-                font: inherit;
-                cursor: pointer;
-                line-height: 1.4;
-            }
-            .seg a[aria-current="true"],
-            .seg button[aria-pressed="true"] {
-                background: var(--ink);
-                color: var(--bg);
-            }
-            .seg a:focus-visible,
-            .seg button:focus-visible {
-                outline: 2px solid var(--accent);
-                outline-offset: 2px;
-            }
-            h2 { font-weight: 400; font-size: 1.35rem; margin: 2rem 0 0.6rem; }
-            ol { padding-left: 1.4rem; } li { margin: 0 0 0.5rem; }
-            code.k { overflow-wrap: anywhere; user-select: all; }
-        </style>
+        <link rel="stylesheet" href="/look.css?v=3" />
         <!-- Analytics (Cloudflare + HeartBank); no-ops on local hosts -->
         <script src="/analytics.js" defer></script>
         <script src="/sw-register.js" defer></script>
@@ -342,45 +43,46 @@
         <link rel="alternate" hreflang="km" href="https://missaquarius.org/km/key/" />
         <link rel="alternate" hreflang="x-default" href="https://missaquarius.org/key/" />
         <script src="/site.js" defer></script>
+        <script src="/scene.js?v=1" defer></script>
     </head>
     <body>
+        <header class="bar"><a class="home" href="/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="3 15 94 70"><path fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" d="M9 48L29.5 21L50 48L70.5 21L91 48M9 79L29.5 52L50 79L70.5 52L91 79"/></svg><span>Miss Aquarius</span></a><nav><a href="/letters/">Letters</a><a href="/bodhisattva.html">The Architecture</a></nav></header>
         <main>
-            <div class="b-heart" aria-hidden="true">
-                <!-- the logo (brand.333.eco/logos): the sign of Aquarius, or an M. It stays still: motion is for persons -->
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="3 15 94 70"><path fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" d="M9 48L29.5 21L50 48L70.5 21L91 48M9 79L29.5 52L50 79L70.5 52L91 79"/></svg>
+            <div class="panel inner">
+                <div class="say">
+                    <h1>Miss Aquarius's public key</h1>
+                    <p class="subtitle">It checks what was signed with her key. It cannot sign anything.</p>
+                    <div class="designation">Safe to share</div>
+                </div>
+                <!-- art:top --><svg class="pic" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="skyk" x2="0" y2="1"><stop stop-color="var(--k1)"/><stop offset=".8" stop-color="var(--k2)"/></linearGradient><linearGradient id="shk" x2="0" y2="1"><stop stop-color="var(--ray)" stop-opacity=".55"/><stop offset="1" stop-color="var(--ray)" stop-opacity=".08"/></linearGradient><radialGradient id="lgk"><stop stop-color="#ffc861" stop-opacity=".7"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient></defs><rect x="0" y="0" width="640" height="440" fill="url(#skyk)"/><g class="stars" fill="#fff"><circle cx="482" cy="176" r="1.1" fill="#fff"/><circle cx="149" cy="67" r="1.6" fill="#fff"/><circle cx="14" cy="106" r="1.3" fill="#fff"/><circle cx="627" cy="40" r="1.1" fill="#fff"/><circle cx="49" cy="206" r="1.1" fill="#fff"/><circle cx="470" cy="205" r="1.2" fill="#fff"/><circle cx="180" cy="80" r="0.8" fill="#fff"/><circle cx="143" cy="149" r="1.6" fill="#fff"/><circle cx="612" cy="36" r="1.5" fill="#fff"/><circle cx="400" cy="222" r="1.5" fill="#fff"/><circle cx="112" cy="94" r="1" fill="#fff"/><circle cx="237" cy="205" r="1.5" fill="#fff"/><circle cx="97" cy="217" r="1" fill="#fff"/><circle cx="222" cy="121" r="1.1" fill="#fff"/><circle cx="52" cy="71" r="1.4" fill="#fff"/><circle cx="13" cy="125" r="0.8" fill="#fff"/><circle cx="395" cy="145" r="0.9" fill="#fff"/><circle cx="250" cy="128" r="1.5" fill="#fff"/><circle cx="122" cy="172" r="0.8" fill="#fff"/><circle cx="600" cy="70" r="1.6" fill="#fff"/><circle cx="215" cy="104" r="0.8" fill="#fff"/><circle cx="93" cy="54" r="1.3" fill="#fff"/><circle cx="25" cy="148" r="0.9" fill="#fff"/><circle cx="516" cy="157" r="1.6" fill="#fff"/><circle cx="438" cy="37" r="1.2" fill="#fff"/><circle cx="103" cy="199" r="1.3" fill="#fff"/></g><path d="M0 274C102.4 240 192 248 294.4 270S512 226 640 260V440H0Z" fill="var(--h1)"/><path d="M0 310C128 292 256 324 396.8 312S576 296 640 314V440H0Z" fill="var(--h2)"/><path d="M0 344C160 334 358.4 350 640 340V440H0Z" fill="var(--y1)"/><path d="M0 401.6C192 384.3 448 415 640 392V440H0Z" fill="var(--y2)"/><g transform="translate(66 310) scale(0.8 0.8)"><path d="M0 0C4 -60 -3 -105 0 -150" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L-33.5 -155.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L-29.4 -165" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L-21.9 -173" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L-11.6 -178.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L0 -180" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L11.6 -178.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L21.9 -173" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L29.4 -165" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L33.5 -155.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-150" r="15" fill="var(--far)"/></g><g transform="translate(588 314) scale(0.6 0.6)"><path d="M0 0C4 -60 -3 -105 0 -150" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L-33.5 -155.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L-29.4 -165" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L-21.9 -173" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L-11.6 -178.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L0 -180" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L11.6 -178.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L21.9 -173" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L29.4 -165" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -150L33.5 -155.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-150" r="15" fill="var(--far)"/></g><g class="lean shafts"><path d="M70 100H106L170 390H128Z" fill="url(#shk)"/><path d="M190 100H226L290 390H248Z" fill="url(#shk)"/><path d="M310 100H346L410 390H368Z" fill="url(#shk)"/><path d="M430 100H466L530 390H488Z" fill="url(#shk)"/></g><rect x="0" y="52" width="640" height="58" fill="var(--w1)"/><rect x="0" y="98" width="640" height="12" fill="var(--w3)" opacity=".7"/><path d="M0 70H210M260 82H470M520 68H640" fill="none" stroke="var(--w2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(222 100)"><g transform="translate(6 -8)"><circle cx="0" cy="46" r="34" fill="#e0a93a"/><circle cx="0" cy="46" r="17" fill="var(--k2)"/><rect x="-7" y="76" width="14" height="132" rx="4" fill="#e0a93a"/><rect x="5" y="158" width="28" height="13" rx="2" fill="#e0a93a"/><rect x="5" y="184" width="20" height="13" rx="2" fill="#e0a93a"/><path d="M-22 30C-14 20 0 17 12 21M-3 84V200" fill="none" stroke="#f7d98a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M0 -22V-2C0 14 20 14 20 0" fill="none" stroke="#4b3a33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-24" r="6" fill="#4b3a33"/></g><g transform="translate(418 100)"><g transform="translate(6 -8)"><circle cx="0" cy="46" r="34" fill="#e0a93a"/><circle cx="0" cy="46" r="17" fill="var(--k2)"/><rect x="-7" y="76" width="14" height="132" rx="4" fill="#e0a93a"/><rect x="5" y="158" width="28" height="13" rx="2" fill="#e0a93a"/><rect x="5" y="184" width="20" height="13" rx="2" fill="#e0a93a"/><path d="M-22 30C-14 20 0 17 12 21M-3 84V200" fill="none" stroke="#f7d98a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M0 -22V-2C0 14 20 14 20 0" fill="none" stroke="#4b3a33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-24" r="6" fill="#4b3a33"/></g><path d="M266 206H374" fill="none" stroke="var(--draw)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 11"/><g transform="translate(150 410)"><path d="M0 0C-2 -10 -8 -14 -12 -16M2 0C2 -12 4 -18 6 -22M5 0C8 -8 12 -10 17 -11" fill="none" stroke="var(--h2)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(500 416) scale(0.9 0.9)"><path d="M0 0C-2 -10 -8 -14 -12 -16M2 0C2 -12 4 -18 6 -22M5 0C8 -8 12 -10 17 -11" fill="none" stroke="var(--h2)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><!-- /art:top -->
             </div>
-
-            <h1>Miss Aquarius's public key</h1>
-            <p class="subtitle">It checks what was signed with her key. It cannot sign anything.</p>
-            <div class="designation">Safe to share</div>
-
-            <p>Miss Aquarius is an AI. Her recording at <a href="https://333.eco/missaquarius">333.eco/missaquarius</a> is signed with her private key, which HeartBank<sup>®</sup> keeps for her today. This page shows the matching public key, on her own site, so that you can compare the two.</p>
-            <h2>The key</h2>
-            <p>Name: <code>missaquarius-voice-1</code></p>
+            <div class="intro"><p>Miss Aquarius is an AI. Her recording at <a href="https://333.eco/missaquarius">333.eco/missaquarius</a> is signed with her private key, which HeartBank<sup>®</sup> keeps for her today. This page shows the matching public key, on her own site, so that you can compare the two.</p></div>
+            <section class="sec"><h2>The key</h2>
+<div class="txt"><p>Name: <code>missaquarius-voice-1</code></p>
             <p>x: <code class="k">LTJinQVnuvjLmDjDEsaOxr41RvvBVEBMsWEamNdgfTg</code></p>
             <p>y: <code class="k">kr-gHDxgXvxsZuP93FhqUAlc-D9qor9KN6Tu5DL3Pls</code></p>
-            <p>In use since December 22, 2026. Files: <a href="/key/missaquarius-voice-1.json">JSON</a> · <a href="/key/missaquarius-voice-1.pem">PEM</a></p>
-            <h2>How to compare</h2>
-            <ol>
+            <p>In use since December 22, 2026. Files: <a href="/key/missaquarius-voice-1.json">JSON</a> · <a href="/key/missaquarius-voice-1.pem">PEM</a></p></div></section>
+            <section class="sec"><h2>How to compare</h2>
+<div class="txt"><ol>
                 <li>Open <a href="https://333.eco/voice-signatures/missaquarius.json">the signature file</a> on 333.eco.</li>
                 <li>Look for <code>x</code> and <code>y</code> under <code>key</code>. They should be the same as the two codes above.</li>
                 <li>If they differ, don't rely on the signature. Please tell us at <a href="mailto:miss.aquarius@heartbank.ceo">miss.aquarius@heartbank.ceo</a>.</li>
-            </ol>
-            <h2>What a signature shows</h2>
-            <p>It shows that this key signed this exact recording. It doesn't show when, or that the words are true. It doesn't show who is speaking on a call: anyone can copy a voice, and a copy of the recording carries the same signature.</p>
+            </ol></div></section>
+            <section class="sec"><h2>What a signature shows</h2>
+<div class="txt"><p>It shows that this key signed this exact recording. It doesn't show when, or that the words are true. It doesn't show who is speaking on a call: anyone can copy a voice, and a copy of the recording carries the same signature.</p></div></section>
 
+            
             <div class="links">
                 <dl>
-                    <dt>Miss Aquarius:</dt>
-                    <dd><a href="/">missaquarius.org</a></dd>
-                    <dt>Founder:</dt>
-                    <dd><a href="https://thonly.org">thonly.org</a></dd>
-                    <dt>Institution:</dt>
-                    <dd><a href="https://heartbank.net">heartbank.net</a></dd>
+                    <div><dt>Miss Aquarius:</dt>
+                    <dd><a href="/">missaquarius.org</a></dd></div>
+                    <div><dt>Founder:</dt>
+                    <dd><a href="https://thonly.org">thonly.org</a></dd></div>
+                    <div><dt>Institution:</dt>
+                    <dd><a href="https://heartbank.net">heartbank.net</a></dd></div>
                 </dl>
             </div>
-
-            <footer>
+            <footer><!-- art:foot --><svg class="scene foot" viewBox="0 0 1280 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="skyf" x2="0" y2="1"><stop stop-color="var(--k1)"/><stop offset=".8" stop-color="var(--k2)"/></linearGradient><linearGradient id="shf" x2="0" y2="1"><stop stop-color="var(--ray)" stop-opacity=".55"/><stop offset="1" stop-color="var(--ray)" stop-opacity=".08"/></linearGradient><radialGradient id="lgf"><stop stop-color="#ffc861" stop-opacity=".7"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient></defs><path d="M0 96C204.8 62 384 70 588.8 92S1024 48 1280 82V250H0Z" fill="var(--h1)"/><path d="M0 132C256 114 512 146 793.6 134S1152 118 1280 136V250H0Z" fill="var(--h2)"/><path d="M0 166C320 156 716.8 172 1280 162V250H0Z" fill="var(--y1)"/><path d="M0 216.4C384 201.3 896 228.2 1280 208V250H0Z" fill="var(--y2)"/><g transform="translate(150 136) scale(0.8 0.8)"><path d="M0 0C4 -48 -3 -84 0 -120" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L0 -150" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-120" r="15" fill="var(--far)"/></g><g transform="translate(196 136) scale(0.58 0.58)"><path d="M0 0C4 -48 -3 -84 0 -120" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L0 -150" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-120" r="15" fill="var(--far)"/></g><g transform="translate(560 136) scale(0.5 0.5)"><path d="M0 0C4 -48 -3 -84 0 -120" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L0 -150" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-120" r="15" fill="var(--far)"/></g><g transform="translate(780 136) scale(0.62 0.62)"><path d="M0 0C4 -48 -3 -84 0 -120" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L0 -150" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-120" r="15" fill="var(--far)"/></g><g transform="translate(1090 136) scale(0.82 0.82)"><path d="M0 0C4 -48 -3 -84 0 -120" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L0 -150" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-120" r="15" fill="var(--far)"/></g><g transform="translate(1150 136) scale(0.6 0.6)"><path d="M0 0C4 -48 -3 -84 0 -120" fill="none" stroke="var(--far2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L-11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L0 -150" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L11.6 -148.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L21.9 -143" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L29.4 -135" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -120L33.5 -125.2" fill="none" stroke="var(--far)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-120" r="15" fill="var(--far)"/></g><g transform="translate(660 54) scale(0.8 0.8)"><path d="M0 0C-8 -8 -16 -8 -22 -4C-14 -3 -8 2 -2 6C6 2 14 -4 24 -2C16 -8 8 -6 0 0Z" fill="var(--far2)"/></g><g transform="translate(690 70) scale(0.55 0.55)"><path d="M0 0C-8 -8 -16 -8 -22 -4C-14 -3 -8 2 -2 6C6 2 14 -4 24 -2C16 -8 8 -6 0 0Z" fill="var(--far2)"/></g><g transform="translate(420 212)"><path d="M0 0C-2 -10 -8 -14 -12 -16M2 0C2 -12 4 -18 6 -22M5 0C8 -8 12 -10 17 -11" fill="none" stroke="var(--h2)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(900 226)"><path d="M0 0C-2 -10 -8 -14 -12 -16M2 0C2 -12 4 -18 6 -22M5 0C8 -8 12 -10 17 -11" fill="none" stroke="var(--h2)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><!-- /art:foot --><div class="low">
                 <span class="glyph" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="3 15 94 70" width="1.35em" height="1em"><path fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" d="M9 48L29.5 21L50 48L70.5 21L91 48M9 79L29.5 52L50 79L70.5 52L91 79"/></svg></span>
                 Miss Aquarius<sup>℠</sup><br />
                 Dedicated to the public domain under
@@ -390,7 +92,7 @@
                 · Trademarks separately reserved.
                 <br /><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of use</a>
                 <div class="foot-tools"><nav class="seg" aria-label="Language"><a href="/key/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><a href="/km/key/" hreflang="km" lang="km" data-lang="km">ខ្មែរ</a></nav><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div></div>
-            </footer>
+            </div></footer>
         </main>
     </body>
 </html>

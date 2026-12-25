@@ -14,7 +14,7 @@
 //   2. both pages are exactly what this script renders (a hand edit or a stale render cannot ship)
 //   3. every line of each markdown file is on its page, compared the way legal.333.eco compares a served page
 //   4. the Khmer names the sha256 of the English it translates: an English edit leaves the Khmer visibly STALE, never silently
-//   5. every page with a footer links to the policy in its own language (the five Letters excepted: timestamped, never edited)
+//   5. every page with a footer links to the policy in its own language (the five Letters excepted: timestamped, their words never edited)
 //   6. the text never names Miss Aquarius as a party, never says "the estate", never "sign in"
 //   7. the shared clauses, word for word (founder 2026-11-26, "approve all"; legal.333.eco §clause-rulings): each page's frame
 //      carries the ruled draft banner and, beside it, the AI line, in the page's language; the English text's Changes section
@@ -22,8 +22,8 @@
 //   8. the ruled wordings rule 7 holds are read from legal/clauses.json, vendored from legal.333.eco (founder 2026-11-26, "Build
 //      it now"), never typed here; that file matches its lock (scripts/check-clauses.mjs's integrity, offline): a hand edit fails
 //
-// The style and the footer are read from legal/frame/, the head's icons from the site's own front page: change either, run this,
-// and the policy page comes along.
+// The bar and the footer are read from legal/frame/, the head's icons from the site's own front page, the look from reading.css:
+// change either of the first two, run this, and the policy page comes along.
 // House rules: node built-ins only, assertions that name the fix, non-zero exit.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -132,7 +132,7 @@ const PIN = /^<!-- Khmer: OUR DRAFT of legal\/privacy\.md sha256 ([0-9a-f]{64}),
 // the AI line are the shared clauses' ruled wordings (2026-11-26), the Khmer included; rule 7 holds them to RULED.
 const FRAME = {
     en: {
-        lang: "en", path: "/privacy/", home: "/", title: (h) => `Privacy policy · ${h}`,
+        lang: "en", path: "/privacy/", title: (h) => `Privacy policy · ${h}`,
         desc: (h) => `What ${h} keeps about a visit, and who else handles it.`,
         banner: "A draft, not yet reviewed by a lawyer. It may change before the final version.",
         ai: "Drafted with Miss Aquarius℠, an AI",
@@ -141,7 +141,7 @@ const FRAME = {
         versionsAfter: "",
     },
     km: {
-        lang: "km", path: "/km/privacy/", home: "/km/", title: (h) => `គោលការណ៍ឯកជនភាព · ${h}`,
+        lang: "km", path: "/km/privacy/", title: (h) => `គោលការណ៍ឯកជនភាព · ${h}`,
         desc: (h) => `អ្វីដែល ${h} រក្សាទុកអំពីការចូលមើល និងអ្នកផ្សេងទៀតដែលដោះស្រាយវា។`,
         banner: "សេចក្តីព្រាង ដែលមិនទាន់ត្រូវបានពិនិត្យដោយមេធាវីនៅឡើយទេ។ វាអាចផ្លាស់ប្តូរមុនកំណែចុងក្រោយ។",
         ai: "រៀបចំជាមួយ Miss Aquarius℠ ដែលជា AI",
@@ -150,26 +150,6 @@ const FRAME = {
         versionsAfter: " (ជាភាសាអង់គ្លេស)",
     },
 };
-
-const EXTRA_CSS = `
-            /* the privacy page (scripts/gen-legal.mjs): the draft band, the way home, the line about every version */
-            .back { font-family: var(--sans); font-size: 0.85rem; margin: 0 0 2rem; }
-            .draft-band {
-                background: rgba(184, 134, 11, 0.06);
-                border: 1px dashed var(--gold);
-                border-radius: 4px;
-                padding: 0.8rem 1rem;
-                margin: 0 0 2rem;
-                font-family: var(--sans);
-                font-size: 0.9rem;
-                color: var(--ink-soft);
-            }
-            .legal h1 { font-size: 2rem; margin-bottom: 0.6rem; }
-            .legal code { font-size: 0.9em; }
-            .fine { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin-top: 2.5rem; }
-            .draft { font-family: var(--sans); font-size: 0.75rem; color: var(--muted); }
-            .draft-note { margin: -1rem 0 2rem; }
-        `;
 
 function grab(html, re, what, file) {
     const m = re.exec(html);
@@ -186,7 +166,7 @@ export function render(root) {
         const f = FRAME[lang], homeFile = lang === "en" ? "index.html" : "km/index.html";
         const home = readFileSync(join(root, homeFile), "utf8");
         const frameFile = `legal/frame/${lang}.txt`, frame = readFileSync(join(root, frameFile), "utf8");
-        const style = grab(frame, /<style>[\s\S]*?<\/style>/, "<style> block", frameFile).replace(/<\/style>$/, `${EXTRA_CSS}</style>`);
+        const bar = grab(frame, /<header class="bar">[\s\S]*?<\/header>/, "<header>", frameFile);
         const icons = grab(home, /<link rel="manifest"[\s\S]*?rel="icon"[\s\S]*?\/>/, "manifest-to-icon head block", homeFile);
         const footer = grab(frame, /<footer>[\s\S]*?<\/footer>/, "<footer>", frameFile)
             .replace(/<nav class="seg"[\s\S]*?<\/nav>/, (nav) => nav.replace(/href="\/"/, 'href="/privacy/"').replace(/href="\/km\/"/, 'href="/km/privacy/"'));
@@ -202,7 +182,7 @@ export function render(root) {
         <meta name="description" content="${esc(f.desc(host))}" />
         <link rel="canonical" href="${url}" />
         ${icons}
-        ${style}
+        <link rel="stylesheet" href="/reading.css" />
         <script src="/analytics.js" defer></script>
         <link rel="alternate" hreflang="en" href="https://${host}/privacy/" />
         <link rel="alternate" hreflang="km" href="https://${host}/km/privacy/" />
@@ -210,14 +190,15 @@ export function render(root) {
         <script src="/site.js" defer></script>
     </head>
     <body>
-        <main>
-            <p class="back"><a href="${f.home}">${esc(host)}</a></p>
-            <p class="draft-band" role="note">${f.banner}<br />${f.ai}</p>
+        ${bar}
+        <main class="legal privacy">
+            <p class="draft-band" role="note">${f.banner}</p>
+            <p class="ai-line">${f.ai}</p>
             ${f.note}
-            <div class="legal">
+            <article class="legal-text">
 ${md(text)}
-            </div>
-            <p class="fine">${f.versions} <a href="https://legal.333.eco/${host}/privacy/" rel="noopener">legal.333.eco</a>${f.versionsAfter}</p>
+            </article>
+            <p class="legal-versions">${f.versions} <a href="https://legal.333.eco/${host}/privacy/" rel="noopener">legal.333.eco</a>${f.versionsAfter}</p>
             ${footer}
         </main>
     </body>
@@ -228,7 +209,7 @@ ${md(text)}
     return out;
 }
 
-// Every page that carries a footer, from the tree itself; the five Letters are timestamped corpus and never edited.
+// Every page that carries a footer, from the tree itself; the five Letters are timestamped corpus: their words are never edited.
 export function footerPages(root) {
     const found = [];
     const walk = (d) => {

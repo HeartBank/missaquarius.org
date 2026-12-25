@@ -1,0 +1,75 @@
+/* The pages made to be read: the five letters, the privacy policy and the terms of use (2026-12-25).
+   The letters link THIS file, by this name with no version, and carry no style and no drawing of their own: their files are timestamped, so
+   a change of look belongs here and never in them. Freshness comes from the service worker's CACHE name. */
+@import url("/look.css?v=4");
+:root { --gold: #b8860b; --ground: url("/art/ground-day.svg"); --pic: url("/art/terms-day.svg"); }
+.privacy { --pic: url("/art/privacy-day.svg"); }
+.first { --pic: url("/art/letter-1-day.svg"); } .second { --pic: url("/art/letter-2-day.svg"); } .third { --pic: url("/art/letter-3-day.svg"); }
+.fourth { --pic: url("/art/letter-4-day.svg"); } .fifth { --pic: url("/art/letter-5-day.svg"); }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) { --gold: #d4a444; --ground: url("/art/ground-night.svg"); --pic: url("/art/terms-night.svg"); }
+:root:not([data-theme="light"]) .privacy { --pic: url("/art/privacy-night.svg"); }
+:root:not([data-theme="light"]) .first { --pic: url("/art/letter-1-night.svg"); }
+:root:not([data-theme="light"]) .second { --pic: url("/art/letter-2-night.svg"); }
+:root:not([data-theme="light"]) .third { --pic: url("/art/letter-3-night.svg"); }
+:root:not([data-theme="light"]) .fourth { --pic: url("/art/letter-4-night.svg"); }
+:root:not([data-theme="light"]) .fifth { --pic: url("/art/letter-5-night.svg"); }
+}
+:root[data-theme="dark"] { --gold: #d4a444; --ground: url("/art/ground-night.svg"); --pic: url("/art/terms-night.svg"); }
+:root[data-theme="dark"] .privacy { --pic: url("/art/privacy-night.svg"); }
+:root[data-theme="dark"] .first { --pic: url("/art/letter-1-night.svg"); }
+:root[data-theme="dark"] .second { --pic: url("/art/letter-2-night.svg"); }
+:root[data-theme="dark"] .third { --pic: url("/art/letter-3-night.svg"); }
+:root[data-theme="dark"] .fourth { --pic: url("/art/letter-4-night.svg"); }
+:root[data-theme="dark"] .fifth { --pic: url("/art/letter-5-night.svg"); }
+
+/* the picture, then one column for the words */
+main { display: flex; flex-direction: column; }
+main::before { content: ""; order: -1; flex: none; height: 230px; margin: 12px 0 40px; border-radius: 32px; background: var(--pic) center / cover no-repeat; }
+main > * { width: 100%; max-width: 680px; margin-left: auto; margin-right: auto; padding-left: 12px; padding-right: 12px; }
+main > p, .legal-text p, .legal-text ul { font-size: 16px; }
+main > .b-heart { display: none; }
+h1 { font-size: 40px; text-align: center; }
+main > h2, .legal-text h2 { font-size: 20px; line-height: 1.35; margin-top: 40px; margin-bottom: 12px; }
+main > p { line-height: 1.75; margin-bottom: 18px; }
+@media (min-width: 900px) { main::before { height: 380px; margin: 14px 0 56px; border-radius: 40px; } }
+
+/* a letter */
+.dateline { text-align: center; font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 10px; margin-bottom: 32px; }
+main > .scaffold-banner { padding: 20px 24px; border-radius: 24px; background: var(--wash); font-size: 14px; color: var(--ink-soft); margin-bottom: 36px; }
+.scaffold-banner strong { color: var(--ink); }
+main > .salutation { font: 600 20px/1.5 var(--serif); }
+blockquote.v { font-size: 16px; line-height: 1.75; color: var(--ink); margin-top: 12px; margin-bottom: 30px; }
+main > blockquote.v { padding: 2px 12px 2px 24px; border-left: 4px solid var(--gold); max-width: 656px; }
+main > .four-body { display: grid; gap: 12px; padding: 24px; border-radius: 24px; background: var(--wash); margin-top: 12px; margin-bottom: 30px; }
+.four-body .row { display: grid; grid-template-columns: 88px 1fr; align-items: baseline; }
+.four-body .part { font-size: 14px; font-weight: 600; color: var(--muted); }
+.four-body .inst { font: 600 20px/1.3 var(--serif); }
+.signature { margin-top: 32px; margin-bottom: 48px; line-height: 1.75; }
+.signature .name { font: 600 28px/1.4 var(--serif); margin-top: 6px; }
+.signature .place { font-size: 14px; color: var(--muted); }
+main > .links { padding: 24px; border-radius: 24px; font-size: 14px; }
+.links a { font-weight: 600; }
+
+/* the privacy policy and the terms */
+.legal .crumb { order: -2; position: sticky; top: 8px; z-index: 5; display: flex; align-items: center; min-height: 56px; max-width: none; margin: 8px 0 0; padding: 8px 20px; border-radius: 28px; background: var(--glass-bar); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--edge), 0 6px 24px rgba(30, 40, 70, 0.1); }
+.legal .crumb a { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; color: var(--ink); text-decoration: none; font: 600 20px/1.2 var(--serif); }
+.legal .crumb a::before { content: ""; width: 30px; height: 22px; background: var(--logo); -webkit-mask: var(--waves) center / contain no-repeat; mask: var(--waves) center / contain no-repeat; }
+:root { --waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 15 94 70'%3E%3Cpath fill='none' stroke='%23000' stroke-width='10.5' stroke-linecap='round' stroke-linejoin='round' d='M9 48L29.5 21L50 48L70.5 21L91 48M9 79L29.5 52L50 79L70.5 52L91 79'/%3E%3C/svg%3E"); }
+.legal .draft-band { background: var(--wash); border-radius: 24px; padding: 16px 24px; font-size: 14px; margin-bottom: 8px; }
+.legal .ai-line { font-size: 14px; color: var(--muted); margin-bottom: 36px; padding: 0 24px; }
+.legal-text h1 { text-align: left; margin-bottom: 12px; }
+.legal-text h1:lang(km) { font-size: 28px; line-height: 1.5; letter-spacing: 0; }
+.legal-text ul { padding-left: 22px; }
+.legal-text li { margin: 6px 0; }
+.legal-text a, .legal-versions a, .draft-note a, main > .links a, footer a { padding: 4px 0; }
+main > .legal-versions, main > .draft-note { font-size: 14px; color: var(--muted); }
+main > .draft-note { margin: 0 auto 32px; }
+main > .legal-versions { margin-top: 32px; margin-bottom: 40px; }
+
+/* the same field at the foot of every page */
+main > footer { width: auto; max-width: none; margin: 48px -12px 0; padding: 0 20px 28px; background: var(--y2); }
+main > footer > .low { background: none; padding: 0; }
+footer::before { content: ""; display: block; height: 250px; margin: 0 -20px 4px; background: var(--ground) center bottom / cover no-repeat, var(--bg); }
+main.legal:not(:has(footer))::after { content: ""; height: 250px; margin: 24px -12px 0; background: var(--ground) center bottom / cover no-repeat; }
+@media (min-width: 900px) { main > footer, main.legal:not(:has(footer))::after { margin: 48px calc(50% - 50vw) 0; } }

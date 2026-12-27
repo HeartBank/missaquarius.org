@@ -2,7 +2,7 @@
 // Caches the two pages and the icon/manifest at install time; serves from
 // cache when available, falls back to network. Bump CACHE on content changes.
 
-const CACHE = "missaquarius-org-v17";
+const CACHE = "missaquarius-org-v18";
 const ASSETS = [
     "/",
     "/bodhisattva.html",
@@ -18,7 +18,7 @@ const ASSETS = [
     "/sw-register.js",
     "/manifest.webmanifest",
     "/icon.svg",
-    "/icon-maskable.svg",
+    "/icon-192.png",
     "/apple-touch-icon.png"
 ];
 
